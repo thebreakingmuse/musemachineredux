@@ -1,13 +1,11 @@
 // Everything you are likely to change lives in this file.
 
-// One entry per portrait circle. Add or remove lines freely; the sky re-spaces itself.
+// The two portraits either side of the muse: left first, then right.
 // photo: put the picture in the img/ folder and write its path here (square crops work best).
+// border: "laurel" or "serpent".
 const friends = [
-  { name: "Paul", photo: "img/friend0.webp" },
-  { name: "Friend", photo: "img/friend1.webp" },
-  { name: "Friend", photo: "img/friend2.webp" },
-  { name: "Friend", photo: "img/friend3.webp" },
-  { name: "Friend", photo: "img/friend4.webp" },
+  { name: "Paul", photo: "img/friend0.webp", border: "laurel" },
+  { name: "Friend", photo: "img/friend1.webp", border: "serpent" },
 ];
 
 // The five portals. id is the page address (#eye); latch picks the lock drawn on the door.

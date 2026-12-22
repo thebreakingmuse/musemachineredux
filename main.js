@@ -6,25 +6,22 @@
 
   // Friends
   const list = $(".friends");
-  friends.forEach((f, i) => {
+  friends.forEach(f => {
     const li = document.createElement("li");
-    li.style.setProperty("--lift", i % 2 ? 26 : -30);
-    li.innerHTML = `<div class="face"><img class="photo"><img class="ring" src="img/frame.webp" alt=""></div><span class="plaque"></span>`;
+    li.innerHTML = `<div class="face"><img class="photo"><img class="ring" src="img/${f.border}.webp" alt=""></div><span class="plaque"></span>`;
     $(".photo", li).src = f.photo;
     $(".photo", li).alt = `Portrait of ${f.name}`;
     $(".plaque", li).textContent = f.name;
     list.append(li);
   });
 
-  // Orbits: one ellipse per portrait, centred on the machine in the muse's head
+  // Orbits, centred on the machine in the muse's head
   const orbits = $(".orbits"), muse = $(".muse"), sky = $(".sky");
   const drawOrbits = () => {
     const s = sky.getBoundingClientRect(), m = muse.getBoundingClientRect();
     const cx = m.left - s.left + m.width * .503, cy = m.top - s.top + m.height * .256, flat = innerWidth > 640 ? 2.6 : .8;
-    orbits.innerHTML = [...list.children].map((li, i) => {
-      const r = $(".face", li).getBoundingClientRect();
-      const x = r.left - s.left + r.width / 2 - cx, y = r.top - s.top + r.height / 2 - cy;
-      const rx = Math.hypot(x, y * flat);
+    orbits.innerHTML = [.2, .34, .48, .62].map((k, i) => {
+      const rx = Math.max(s.width, 560) * k;
       return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx / flat}"${i % 2 ? "" : ' class="hot"'}/>`;
     }).join("");
   };
