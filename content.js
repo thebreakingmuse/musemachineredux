@@ -2,10 +2,10 @@
 
 // The two portraits either side of the muse: left first, then right.
 // photo: put the picture in the img/ folder and write its path here (square crops work best).
-// border: "laurel" or "serpent".
+// border: "oak" or "rose".
 const friends = [
-  { name: "Paul", photo: "img/friend0.webp", border: "laurel" },
-  { name: "Friend", photo: "img/friend1.webp", border: "serpent" },
+  { name: "Paul", photo: "img/paul.webp", border: "oak" },
+  { name: "Berlynn", photo: "img/berlynn.webp", border: "rose" },
 ];
 
 // The five portals. id is the page address (#eye); latch picks the lock drawn on the door.

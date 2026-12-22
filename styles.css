@@ -28,15 +28,15 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
 .muse { position: absolute; left: 50%; translate: -42.2%; bottom: -14%; height: 112%; width: auto; max-width: none; }
 .orbits { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--marble); stroke-width: 1.25; }
 .orbits .hot { stroke: var(--neon); stroke-width: 2; }
-.friends { position: absolute; inset: 0 3.5vw; display: flex; justify-content: space-between; align-items: center; }
-.friends li { flex: 0 0 clamp(220px, 25.5vw, 520px); display: grid; justify-items: center; }
+.friends { position: absolute; inset: 0 3vw; display: flex; justify-content: space-between; align-items: center; }
+.friends li { flex: 0 0 clamp(220px, 27.5vw, 550px); display: grid; justify-items: center; }
 .face { position: relative; width: 100%; aspect-ratio: 1; }
 .face img { position: absolute; }
-/* The photo sits inside the brass ring, which is 57% of the border artwork. */
-.face .photo { inset: 21.2%; width: 57.6%; height: 57.6%; border-radius: 50%; object-fit: cover; background: var(--deep); }
+/* The photo sits just under the gilded rim, 60% of the border artwork. */
+.face .photo { inset: 20%; width: 60%; height: 60%; border-radius: 50%; object-fit: cover; background: var(--deep); box-shadow: 0 0 0 1vw #3a130b; }
 .face .ring { inset: 0; width: 100%; }
 .plaque {
-  position: relative; margin-top: -5%; padding: 2px 12px; background: var(--brass); color: var(--ink);
+  position: relative; margin-top: -4.5%; padding: 2px 12px; background: var(--brass); color: var(--ink);
   font-weight: 600; font-size: clamp(14px, 1.15vw, 19px); box-shadow: 0 0 0 1.5px var(--ink), 3px 3px 0 1.5px #091d2999;
 }
 
@@ -115,8 +115,8 @@ h2 { font: 800 clamp(42px, 5.4vw, 62px)/1.05 var(--display); font-optical-sizing
   .sky { height: auto; padding-top: 330px; }
   .sun { top: 128px; width: 170vw; }
   .muse { translate: -46%; bottom: auto; top: 14px; height: 390px; }
-  .friends { position: relative; inset: auto; flex-wrap: wrap; justify-content: center; gap: 0 2vw; padding: 10px 2vw 26px; }
-  .friends li { flex: 0 0 46vw; }
+  .friends { position: relative; inset: auto; flex-wrap: wrap; justify-content: center; gap: 0 1vw; padding: 10px 1vw 26px; }
+  .friends li { flex: 0 0 47vw; }
   h1 { font-size: 17vw; line-height: .92; }
   .bays { grid-template-columns: repeat(6, 1fr); }
   .bays li { grid-column: span 2; }
@@ -124,4 +124,4 @@ h2 { font: 800 clamp(42px, 5.4vw, 62px)/1.05 var(--display); font-optical-sizing
   .bays .plaque { font-size: 13px; padding: 1px 6px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
-@media (min-width: 641px) and (max-width: 1000px) { .friends { inset: 0 1.5vw; } .friends li { flex-basis: 31vw; } }
+@media (min-width: 641px) and (max-width: 1000px) { .friends { inset: 0 1.5vw; } .friends li { flex-basis: 31.5vw; } }
