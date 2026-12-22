@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse Machine Redux</title>
+<meta name="claude:search" content="Landing page for a group of friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, with portrait circles orbiting her in the sky. Five red doors, each with its own latch (eye, hand, key, lyre, moon), open into portal rooms. Cyberpunk, surrealist and 19th century engraving style.">
+<meta name="theme-color" content="#174a52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Chakra+Petch:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="arcade">
+  <section class="sky" aria-label="Friends">
+    <div class="sun"></div>
+    <svg class="orbits" aria-hidden="true"></svg>
+    <img class="muse" src="img/muse.webp" width="900" height="1080" alt="A marble bust whose face has come away, showing a glowing machine inside her head">
+    <ul class="friends"></ul>
+  </section>
+  <header>
+    <div class="cornice"></div>
+    <h1 aria-label="Muse Machine Redux"><span data-t="Muse">Muse</span> <span data-t="Machine">Machine</span> <span data-t="Redux">Redux</span></h1>
+  </header>
+  <nav aria-label="Portals"><ul class="bays"></ul></nav>
+  <div class="steps"><i></i><i></i><i></i></div>
+</main>
+<section id="room" hidden aria-labelledby="room-name">
+  <svg class="tunnel" viewBox="-800 -500 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="sign">
+    <div class="latch"></div>
+    <h2 id="room-name" tabindex="-1"></h2>
+    <p>This room is empty for now. Photos and documents will hang here.</p>
+    <a class="back" href="#">Back to the doors</a>
+  </div>
+</section>
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
