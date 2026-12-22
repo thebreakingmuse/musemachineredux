@@ -41,7 +41,13 @@
 
   // Doors
   const bays = $(".bays");
-  bays.innerHTML = portals.map(p => `<li><a class="bay" href="#${p.id}">
+  // A muse stands on every column: one at each door's left, and one closing each row on the right.
+  const onColumns = ["calliope", "euterpe", "erato", "melpomene", "urania"];
+  const closing = { 2: "clio", 4: "thalia" }; // clio only appears on phones, where the doors make two rows
+  const end = cls => `<span class="end ${cls}"></span>`;
+  const ends = { 0: end("left"), 2: end("right phone"), 3: end("left phone"), 4: end("right") };
+  const statue = (name, side) => name ? `<img class="statue ${side}" src="img/${name}.webp" width="340" height="600" alt="Statue of the muse ${name[0].toUpperCase() + name.slice(1)}">` : "";
+  bays.innerHTML = portals.map((p, i) => `<li>${statue(onColumns[i], "left")}${statue(closing[i], "right")}${ends[i] || ""}<a class="bay" href="#${p.id}">
     <span class="opening"><span class="leaf r"></span><span class="leaf l"><span class="latch" style="display:block">${latches[p.latch]}</span></span></span>
     ${img("bay", "stone")}<span class="plaque"></span></a></li>`).join("");
   portals.forEach((p, i) => { $(".plaque", bays.children[i]).textContent = p.name; });
