@@ -13,7 +13,7 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
 
 /* Sky */
 .sky {
-  --hang: clamp(56px, 6.8vw, 136px); /* room for the hanging meadow */
+  --hang: clamp(76px, 8.7vw, 174px); /* room for the hanging charms */
   position: relative; height: calc(clamp(330px, 31vw, 620px) + var(--hang)); overflow: hidden;
   background:
     repeating-linear-gradient(#091d2930 0 1px, transparent 1px 5px),
@@ -110,8 +110,8 @@ h1 img { width: 100%; height: auto; }
 .steps i { display: block; height: clamp(14px, 1.9vw, 34px); border-top: 2px solid #fffbe9; border-bottom: clamp(4px, .6vw, 10px) solid var(--ink); background: repeating-linear-gradient(#091d2940 0 1px, transparent 1px 4px) #d5d6c4; }
 .steps i:nth-child(2) { background-color: #a9beb2; } .steps i:nth-child(3) { background-color: #6f9c98; }
 
-/* The meadow above hangs upside down over the one below; both pictures tile sideways. */
-.canopy { position: absolute; inset: 0 0 auto; height: clamp(100px, 10.4vw, 220px); background: url(img/canopy.webp) 50% 0 / auto 100% repeat-x; pointer-events: none; }
+/* Boughs and charms above, the garden below; both pictures tile sideways. */
+.canopy { position: absolute; inset: 0 0 auto; height: clamp(130px, 12.8vw, 270px); background: url(img/canopy.webp) 50% 0 / auto 100% repeat-x; pointer-events: none; }
 .garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -58px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
 
 /* Portal rooms */
@@ -128,9 +128,9 @@ h2 { font: 800 clamp(42px, 5.4vw, 62px)/1.05 var(--display); font-optical-sizing
 .back:hover { background: var(--door); }
 
 @media (max-width: 640px) {
-  .sky { height: auto; padding-top: 386px; }
-  .sun { top: 184px; width: 170vw; }
-  .muse { translate: -46%; bottom: auto; top: 70px; height: 390px; }
+  .sky { height: auto; padding-top: 410px; }
+  .sun { top: 208px; width: 170vw; }
+  .muse { translate: -46%; bottom: auto; top: 94px; height: 390px; }
   .friends { position: relative; inset: auto; flex-wrap: wrap; justify-content: center; gap: 0 1vw; padding: 10px 1vw 26px; }
   .friends li { flex: 0 0 47vw; }
   .bays { --end: 5.4vw; --attic: 24vw; grid-template-columns: repeat(6, 1fr); }
