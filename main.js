@@ -15,12 +15,46 @@
     list.append(li);
   });
 
+  // The heavens behind the sun: seven planets and seven moon phases on a slowly turning wheel,
+  // a seven-pointed star, and rays that run straight, waved, dotted or tipped with stars
+  const planets = [
+    `<circle r="8"/><circle r="1.5"/>`, // Sun
+    `<path d="M4-9A9 9 0 1 0 4 9A7.5 7.5 0 0 1 4-9Z"/>`, // Moon
+    `<circle cy="-1" r="5"/><path d="M0 4V11M-4 8H4M-5-11A5 5 0 0 0 5-11"/>`, // Mercury
+    `<circle cy="-4" r="5.5"/><path d="M0 1.5V11M-4.5 6.5H4.5"/>`, // Venus
+    `<circle cx="-2" cy="2" r="6"/><path d="M2.5-2.5L9-9M3.5-9H9V-3.5"/>`, // Mars
+    `<path d="M-7-6C-5-11 2-10 1-4C0 1-4 4-7 4.5H8M4.5-9V10"/>`, // Jupiter
+    `<path d="M-3-11V6M-7-7H2M-3-1C0-5 6-4 5.5 1C5 5 2 6 3 9C3.5 11 6 11 7 9"/>`, // Saturn
+  ];
+  const phase = i => { // 0 to 6: new, waxing, full in the middle, waning
+    const lit = 1 - Math.abs(i - 3) / 3, side = i > 3 ? -1 : 1, rx = Math.abs(1 - 2 * lit) * 7;
+    return `<circle r="7"/>` + (lit ? `<path transform="scale(${side} 1)" fill="#f1ecda" stroke="none" d="M0-7A7 7 0 0 1 0 7A${rx} 7 0 0 ${lit > .5 ? 1 : 0} 0-7Z"/>` : "");
+  };
+  const spin = (deg, body) => `<g transform="rotate(${deg})">${body}</g>`;
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  const point = (deg, r) => `${(r * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(-r * Math.cos(deg * Math.PI / 180)).toFixed(1)}`;
+  const wave = "M0-268" + each(14, i => `q${i % 2 ? -7 : 7}-7 0-14`);
+  $(".heavens").innerHTML = `<defs><radialGradient id="fade" gradientUnits="userSpaceOnUse" r="500" cx="0" cy="0"><stop offset=".5" stop-color="#e6c766"/><stop offset="1" stop-color="#e6c766" stop-opacity="0"/></radialGradient></defs>
+    <g stroke="url(#fade)">${each(84, i => spin(i * 360 / 84, [
+      `<path d="M-3-262L0-500L3-262Z" fill="url(#fade)" stroke="none"/>`,
+      `<path d="M0-262V-330" stroke-width="1"/>`,
+      `<path d="${wave}" stroke-width="1.8"/>`,
+      `<path d="M0-262V-330" stroke-width="1"/>`,
+      `<path d="M0-266V-420" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 9"/>`,
+      `<path d="M0-262V-318M0-326L3-334L0-342L-3-334Z" stroke-width="1.2"/>`,
+    ][i % 6]))}</g>
+    <path d="M${each(7, i => (i ? "L" : "") + point(i * 360 * 3 / 7, 352))}Z" stroke-width="1.4" opacity=".55"/>
+    <g class="wheel"><circle r="231" stroke="#0a2935" stroke-width="35" opacity=".85"/><circle r="213" stroke-width="1.6"/><circle r="249" stroke-width="1.6"/><circle r="258" stroke-width="1"/>
+      ${each(120, i => spin(i * 3, `<path d="M0-249V-${i % 5 ? 254 : 258}" stroke-width="1.2"/>`))}
+      ${each(7, i => spin(i * 360 / 7, `<g transform="translate(0 -231) scale(1.2)" stroke-width="2" stroke-linecap="round">${planets[i]}</g>`) + spin((i + .5) * 360 / 7, `<g transform="translate(0 -231)" stroke-width="1.4">${phase(i)}</g>`)
+        + spin((i + .25) * 360 / 7, `<circle cy="-231" r="2" fill="#ff2e74" stroke="none"/>`) + spin((i + .75) * 360 / 7, `<circle cy="-231" r="2" fill="#ff2e74" stroke="none"/>`))}</g>`;
+
   // Orbits, centred on the machine in the muse's head
   const orbits = $(".orbits"), muse = $(".muse"), sky = $(".sky");
   const drawOrbits = () => {
     const s = sky.getBoundingClientRect(), m = muse.getBoundingClientRect();
     const cx = m.left - s.left + m.width * .503, cy = m.top - s.top + m.height * .256, flat = innerWidth > 640 ? 2.6 : .8;
-    orbits.innerHTML = [.2, .34, .48, .62].map((k, i) => {
+    orbits.innerHTML = [.34, .48, .62].map((k, i) => {
       const rx = Math.max(s.width, 560) * k;
       return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx / flat}"${i % 2 ? "" : ' class="hot"'}/>`;
     }).join("");

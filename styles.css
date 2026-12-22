@@ -19,13 +19,11 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
     repeating-linear-gradient(#091d2930 0 1px, transparent 1px 5px),
     linear-gradient(#04161f, #0a2f3a 40%, #15494c 74%, #3f6a52);
 }
-.sun {
-  position: absolute; left: 50%; top: calc(34% + var(--hang) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
-  background:
-    radial-gradient(closest-side, #dcc163 0 27%, transparent 27.3%),
-    repeating-conic-gradient(#f1ecda33 0 .7deg, transparent .8deg 3deg);
-  mask: radial-gradient(closest-side, #000 30%, transparent);
-}
+.sun { position: absolute; left: 50%; top: calc(34% + var(--hang) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; }
+.sun img { position: absolute; left: 29.5%; top: 29.5%; width: 41%; height: 41%; }
+.heavens { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #e6c766; }
+.heavens .wheel { animation: turn 300s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
 .muse { position: absolute; left: 50%; translate: -42.2%; bottom: calc((100% - var(--hang)) * -.14); height: calc((100% - var(--hang)) * 1.12); width: auto; max-width: none; }
 .orbits { opacity: .7; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--marble); stroke-width: 1.25; }
 .orbits .hot { stroke: var(--neon); stroke-width: 2; }
@@ -41,6 +39,8 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
   position: relative; margin-top: -4.5%; padding: 2px 12px; background: var(--brass); color: var(--ink);
   font-weight: 600; font-size: clamp(14px, 1.15vw, 19px); box-shadow: 0 0 0 1.5px var(--ink), 3px 3px 0 1.5px #091d2999;
 }
+
+.friends .plaque { font: 400 clamp(17px, calc(1.15vw + 2.7px), 22px)/1.4 "Uncial Antiqua", var(--display); padding: 2px 16px 3px; }
 
 /* Entablature */
 header { position: relative; background: repeating-linear-gradient(#091d2924 0 1px, transparent 1px 4px) var(--marble); color: var(--ink); }
