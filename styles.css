@@ -17,22 +17,23 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
   position: relative; height: calc(clamp(330px, 31vw, 620px) + var(--hang)); overflow: hidden;
   background:
     repeating-linear-gradient(#091d2930 0 1px, transparent 1px 5px),
-    linear-gradient(#123f49, #2f7c7c 38%, #8dbb91 72%, var(--sulfur));
+    linear-gradient(#04161f, #0a2f3a 40%, #15494c 74%, #3f6a52);
 }
 .sun {
   position: absolute; left: 50%; top: calc(34% + var(--hang) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background:
-    radial-gradient(closest-side, var(--sulfur) 0 27%, transparent 27.3%),
-    repeating-conic-gradient(#f1ecda66 0 .7deg, transparent .8deg 3deg);
+    radial-gradient(closest-side, #dcc163 0 27%, transparent 27.3%),
+    repeating-conic-gradient(#f1ecda33 0 .7deg, transparent .8deg 3deg);
   mask: radial-gradient(closest-side, #000 30%, transparent);
 }
 .muse { position: absolute; left: 50%; translate: -42.2%; bottom: calc((100% - var(--hang)) * -.14); height: calc((100% - var(--hang)) * 1.12); width: auto; max-width: none; }
-.orbits { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--marble); stroke-width: 1.25; }
+.orbits { opacity: .7; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--marble); stroke-width: 1.25; }
 .orbits .hot { stroke: var(--neon); stroke-width: 2; }
 .friends { position: absolute; inset: var(--hang) 3vw 0; display: flex; justify-content: space-between; align-items: center; }
 .friends li { flex: 0 0 clamp(220px, 27.5vw, 550px); display: grid; justify-items: center; }
 .face { position: relative; width: 100%; aspect-ratio: 1; }
 .face img { position: absolute; }
+.face::before { content: ""; position: absolute; inset: -14%; background: radial-gradient(closest-side, #e9d77c80 55%, #e9d77c2e 78%, transparent); }
 /* The photo sits just under the gilded rim, 60% of the border artwork. */
 .face .photo { inset: 20%; width: 60%; height: 60%; border-radius: 50%; object-fit: cover; background: var(--deep); box-shadow: 0 0 0 1vw #3a130b; }
 .face .ring { inset: 0; width: 100%; }
