@@ -2,9 +2,9 @@
 
 // The two portraits either side of the muse: left first, then right.
 // photo: put the picture in the img/ folder and write its path here (square crops work best).
-// border: "oak" or "rose".
+// border: "datura" or "rose".
 const friends = [
-  { name: "Paul", photo: "img/paul.webp", border: "oak" },
+  { name: "Paul", photo: "img/paul.webp", border: "datura" },
   { name: "Berlynn", photo: "img/berlynn.webp", border: "rose" },
 ];
 
