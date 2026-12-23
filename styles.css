@@ -185,16 +185,19 @@ h2 { font: 800 clamp(42px, 5.4vw, 62px)/1.05 var(--display); font-optical-sizing
 .turn { animation: turn var(--t) linear infinite; animation-direction: var(--d); }
 
 /* Months: twelve eyes around the wheel of the year, January at the top */
-.wheel { position: relative; width: min(1180px, 100%); height: max(640px, min(92vh, 900px)); }
+.wheel { position: relative; width: min(1180px, 100%); height: max(690px, min(94vh, 1000px)); }
 .orbit { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--brass); overflow: visible; opacity: .6; }
 .orbit ellipse { vector-effect: non-scaling-stroke; stroke-width: 1.25; }
 .orbit .hot { stroke: var(--neon); stroke-width: 2; }
 .wheel ol { list-style: none; padding: 0; }
-.wheel li { --m: min(15vw, 19vh, 176px); position: absolute; left: calc(50% + var(--x) * 42%); top: calc(50% + var(--y) * 39.5%); width: max(var(--m), 118px); translate: -50% -50%; }
+.wheel li { --m: min(16.5vw, 21.5vh, 215px); position: absolute; left: calc(50% + var(--x) * 42%); top: calc(50% + var(--y) * 41%); width: max(var(--m), 140px); translate: -50% -50%; }
 .month { display: grid; justify-items: center; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .oeil { position: relative; display: block; width: 100%; aspect-ratio: 460 / 400; filter: drop-shadow(0 6px 10px #000a); }
 .oeil img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.month .plaque { margin-top: -6%; font-size: clamp(14px, 1.1vw, 17px); }
+/* The month frames are drawn on a wider canvas, to make room for their ornaments */
+.dressed { aspect-ratio: 560 / 500; }
+.ball { position: absolute; left: 8.93%; top: 9.28%; width: 82.14%; height: 80%; }
+.month .plaque { margin-top: -3%; font-size: clamp(14px, 1.1vw, 17px); }
 .count { margin-top: 5px; font-size: 14px; color: var(--marble); text-shadow: 0 1px 4px #000; }
 .lid { transform-origin: 50% 27%; }
 .month:not(.shut) .lid { transform: scaleY(0); animation: wake .6s cubic-bezier(.5, 0, .2, 1) calc(.35s + var(--i) * .07s) backwards; }
@@ -202,8 +205,9 @@ h2 { font: 800 clamp(42px, 5.4vw, 62px)/1.05 var(--display); font-optical-sizing
 .shut .oeil, .shut .plaque { filter: saturate(.6) brightness(.62); }
 .pupil { fill: #0c0713; transition: transform .5s cubic-bezier(.2, .7, .2, 1.3); }
 .glow { fill: none; stroke: #ff2e74; stroke-width: 3; transition: transform .5s cubic-bezier(.2, .7, .2, 1.3); }
-.month:hover .pupil, .month:focus-visible .pupil, .month:hover .glow, .month:focus-visible .glow { transform: scale(1.7); }
+.month:hover .pupil, .month:focus-visible .pupil, .month:hover .glow, .month:focus-visible .glow { transform: scale(1.45); }
 a.month:hover .plaque, a.month:focus-visible .plaque { background: var(--neon); color: #fff; }
+@media (max-width: 1050px) { .view:has(.wheel) { padding-top: 78px; } } /* clear of the back button */
 .hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; }
 #realm .hub h2 { font-size: clamp(64px, 11vw, 150px); line-height: 1; }
 .beside { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
@@ -239,7 +243,7 @@ a.month:hover .plaque, a.month:focus-visible .plaque { background: var(--neon); 
   .wheel { height: auto; }
   .orbit { display: none; }
   .hub { position: static; translate: none; margin-bottom: 22px; }
-  .wheel ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+  .wheel ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 10px; }
   .wheel li { position: static; translate: none; width: auto; }
 }
 
