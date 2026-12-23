@@ -28,12 +28,19 @@ const eye = {
   firstYear: 2018,
   telegram: {
   },
-  // The picture that shows through each year's gate.
-  covers: {
-    2023: "photos/2023-12/small/1255.webp",
-    2024: "photos/2024-10/small/3358.webp",
-    2025: "photos/2025-04/small/5188.webp",
-    2026: "photos/2026-04/small/7371.webp",
+  // The view through each year's gate: Boston for 2018 and 2019, Colorado from 2020 on.
+  // Years after the last one here go round the Colorado views again.
+  views: {
+    2018: { src: "img/views/zakim.webp", place: "The Zakim Bridge, Boston" },
+    2019: { src: "img/views/acorn.webp", place: "A brick lane on Beacon Hill, Boston" },
+    2020: { src: "img/views/bells.webp", place: "The Maroon Bells, Colorado" },
+    2021: { src: "img/views/garden.webp", place: "Garden of the Gods, Colorado" },
+    2022: { src: "img/views/denver.webp", place: "Denver, Colorado" },
+    2023: { src: "img/views/aspens.webp", place: "An aspen grove, Colorado" },
+    2024: { src: "img/views/dunes.webp", place: "The Great Sand Dunes, Colorado" },
+    2025: { src: "img/views/ski.webp", place: "A gondola over the snow, Colorado" },
+    2026: { src: "img/views/columbine.webp", place: "Columbines below the peaks, Colorado" },
+    2027: { src: "img/views/redrocks.webp", place: "Red Rocks, Colorado" },
   },
   incoming: [],
 };

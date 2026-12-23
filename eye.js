@@ -19,18 +19,10 @@ const realm = (() => {
   });
   const photos = key => [...(key === "incoming" ? [] : sent(key)), ...((key === "incoming" ? eye.incoming : eye.telegram[key]) || []).map(p => typeof p === "string" ? { src: p } : p)];
   const cover = key => { const p = photos(key)[0]; return p && (p.small || p.src); };
-  const yearCover = y => eye.covers?.[y] || months.map((_, i) => cover(`${y}-${pad(i + 1)}`)).find(Boolean);
+  const viewOf = y => eye.views[y] || eye.views[2020 + (y - 2020) % 8];
   const count = n => n === 1 ? "1 picture" : `${n} pictures`;
 
-  // Inside a year: arches receding to a lit doorway, in that year's own colour
-  const corridor = y => {
-    const hue = (268 + (y - 2018) * 137) % 360, arch = (w, h) => `M${-w} 210V${-h + w}A${w} ${w} 0 0 1 ${w} ${-h + w}V210Z`;
-    return `<svg class="deep" viewBox="-170 -290 340 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${each(7, i => {
-      const k = .74 ** i;
-      return `<path d="${arch(182 * k, 300 * k)}" fill="hsl(${hue + i * 5} ${62 - i * 3}% ${11 + i * i * 1.9}%)" stroke="#0c0713" stroke-width="${5 * k}"/><path d="${arch(174 * k, 292 * k)}" fill="none" stroke="${i % 2 ? "#ff2e74" : "#f3d67a"}" stroke-width="${2.6 * k}"/>`;
-    })}</svg>`;
-  };
-  const gate = y => `<li><a class="gate" href="#eye-telegram-${y}"><span class="depths">${corridor(y)}</span><img class="art" src="img/gate.webp" width="520" height="900" alt=""><span class="year">${y}</span></a></li>`;
+  const gate = y => `<li><a class="gate" href="#eye-telegram-${y}"><span class="depths"><img class="cover" src="${viewOf(y).src}" alt="${viewOf(y).place}"></span><img class="art" src="img/gate.webp" width="520" height="900" alt=""><span class="year">${y}</span></a></li>`;
 
   // Inside the messenger's ring: signals on the wire. The rings tap out TELEGRAM in Morse code.
   const morse = "- . .-.. . --. .-. .- --";
@@ -92,7 +84,6 @@ const realm = (() => {
     years() {
       const all = years(), back = Math.floor(all.length / 2); // the earlier years stand behind
       view.innerHTML = `<h2 tabindex="-1">${telegram}</h2><div class="years${all.length % 2 ? "" : " even"}" style="--n:${all.length - back}"><ul class="gates rear">${all.slice(0, back).map(gate).join("")}</ul><ul class="gates fore">${all.slice(back).map(gate).join("")}</ul></div>`;
-      all.forEach(y => { const src = yearCover(y); if (src) hang($(`[href="#eye-telegram-${y}"] .depths`), src); });
     },
     months(y) {
       const near = n => years().includes(n) && [`#eye-telegram-${n}`, n];
