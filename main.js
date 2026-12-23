@@ -44,7 +44,7 @@
       `<path d="M0-262V-318M0-326L3-334L0-342L-3-334Z" stroke-width="1.2"/>`,
     ][i % 6]))}</g>
     <path d="M${each(7, i => (i ? "L" : "") + point(i * 360 * 3 / 7, 352))}Z" stroke-width="1.4" opacity=".55"/>
-    <g class="wheel"><circle r="231" stroke="#0a2935" stroke-width="35" opacity=".85"/><circle r="213" stroke-width="1.6"/><circle r="249" stroke-width="1.6"/><circle r="258" stroke-width="1"/>
+    <g class="wheel"><circle r="231" stroke="#140b20" stroke-width="35" opacity=".85"/><circle r="213" stroke-width="1.6"/><circle r="249" stroke-width="1.6"/><circle r="258" stroke-width="1"/>
       ${each(120, i => spin(i * 3, `<path d="M0-249V-${i % 5 ? 254 : 258}" stroke-width="1.2"/>`))}
       ${each(7, i => spin(i * 360 / 7, `<g transform="translate(0 -231) scale(1.2)" stroke-width="2" stroke-linecap="round">${planets[i]}</g>`) + spin((i + .5) * 360 / 7, `<g transform="translate(0 -231)" stroke-width="1.4">${phase(i)}</g>`)
         + spin((i + .25) * 360 / 7, `<circle cy="-231" r="2" fill="#ff2e74" stroke="none"/>`) + spin((i + .75) * 360 / 7, `<circle cy="-231" r="2" fill="#ff2e74" stroke="none"/>`))}</g>`;

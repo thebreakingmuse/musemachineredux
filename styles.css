@@ -16,8 +16,8 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
   --hang: clamp(76px, 8.7vw, 174px); /* room for the hanging charms */
   position: relative; height: calc(clamp(330px, 31vw, 620px) + var(--hang)); overflow: hidden;
   background:
-    repeating-linear-gradient(#091d2930 0 1px, transparent 1px 5px),
-    linear-gradient(#04161f, #0a2f3a 40%, #15494c 74%, #3f6a52);
+    repeating-linear-gradient(#00000059 0 1px, transparent 1px 5px),
+    linear-gradient(#07040b, #0c0713 55%, #160c22);
 }
 .sun { position: absolute; left: 50%; top: calc(34% + var(--hang) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; }
 .sun img { position: absolute; left: 29.5%; top: 29.5%; width: 41%; height: 41%; }
