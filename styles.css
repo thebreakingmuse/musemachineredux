@@ -6,7 +6,7 @@
   --text: "Chakra Petch", "Trebuchet MS", sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; margin: 0; }
-body { background: #062b2c; color: var(--marble); font: 500 17px/1.5 var(--text); overflow-x: clip; }
+body { background: #0a0612; color: var(--marble); font: 500 17px/1.5 var(--text); overflow-x: clip; }
 ul { list-style: none; padding: 0; }
 img { display: block; max-width: 100%; }
 a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offset: 3px; }
@@ -113,6 +113,9 @@ h1 img { width: 100%; height: auto; }
 /* Boughs and charms above, the garden below; both pictures tile sideways. */
 .canopy { position: absolute; inset: 0 0 auto; height: clamp(130px, 12.8vw, 270px); background: url(img/canopy.webp) 50% 0 / auto 100% repeat-x; pointer-events: none; }
 .garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -44px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
+/* The light in the tendrils and sigils breathes. */
+.garden::after { content: ""; position: absolute; inset: 0; background: url(img/garden-glow.webp) 50% 100% / auto 100% repeat-x; opacity: .2; animation: breathe 7s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: 0; } to { opacity: .75; } }
 
 /* Portal rooms */
 #room { position: fixed; inset: 0; z-index: 5; overflow: auto; display: grid; place-items: center; background: var(--deep); }
