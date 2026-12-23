@@ -110,10 +110,20 @@ h1 img { width: 100%; height: auto; }
 .steps i { display: block; height: clamp(14px, 1.9vw, 34px); border-top: 2px solid #fffbe9; border-bottom: clamp(4px, .6vw, 10px) solid var(--ink); background: repeating-linear-gradient(#091d2940 0 1px, transparent 1px 4px) #d5d6c4; }
 .steps i:nth-child(2) { background-color: #a9beb2; } .steps i:nth-child(3) { background-color: #6f9c98; }
 
-/* The enchanted ground; the picture tiles sideways. */
-.garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -44px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
-/* The light in the tendrils and sigils breathes. */
-.garden::after { content: ""; position: absolute; inset: 0; background: url(img/garden-glow.webp) 50% 100% / auto 100% repeat-x; opacity: .2; animation: breathe 7s ease-in-out infinite alternate; }
+/* The enchanted ground, back to front: earth, sigils, rising light, tendrils, their breathing glow. The pictures tile sideways. */
+.garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -44px); background: url(img/ground.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
+.garden::before, .garden::after { content: ""; position: absolute; inset: 0; z-index: 1; background: url(img/tendrils.webp) 50% 100% / auto 100% repeat-x; }
+.garden::after { background-image: url(img/garden-glow.webp); opacity: .2; animation: breathe 7s ease-in-out infinite alternate; }
+/* Each sigil lies flat in the ground, under the middle of its door (see .bays for the columns). */
+.sigil { --i: 0; position: absolute; left: calc(3vw + 18.8vw * (var(--i) + .5)); top: 82%; width: min(16.4vw, 330px); aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(.35); }
+.sigil:nth-of-type(2) { --i: 1; } .sigil:nth-of-type(3) { --i: 2; } .sigil:nth-of-type(4) { --i: 3; } .sigil:nth-of-type(5) { --i: 4; }
+.sigil::before { content: ""; position: absolute; inset: -18%; background: radial-gradient(closest-side, #ffc45e80, #ffb04a40 55%, transparent); transition: opacity .6s, scale .8s; opacity: .6; }
+.sigil b { position: absolute; inset: 0; transition: rotate 2.4s cubic-bezier(.3, 0, .2, 1); }
+.sigil img { width: 100%; height: 100%; opacity: .92; transition: opacity .4s; animation: turn 160s linear infinite; }
+.sigil.lit::before { opacity: 1; scale: 1.25; }
+.sigil.lit b { rotate: 150deg; }
+.sigil.lit img { opacity: 1; }
+.ether { position: absolute; }
 @keyframes breathe { from { opacity: 0; } to { opacity: .75; } }
 
 /* Portal rooms */
@@ -266,6 +276,9 @@ a.month:hover .plaque, a.month:focus-visible .plaque { background: var(--neon); 
   .bays li { grid-column: span 2; }
   .bays li:nth-child(n+4) { grid-column: span 3; }
   .bays .plaque { font-size: 13px; padding: 1px 6px; }
+  /* two rows of doors, two rows of sigils */
+  .sigil { left: calc(5.4vw + 29.73vw * (var(--i) + .5)); top: 71%; width: 25vw; }
+  .sigil:nth-of-type(n+4) { left: calc(5.4vw + 44.6vw * (var(--i) - 2.5)); top: 89%; width: 28vw; }
 }
 @media (prefers-reduced-motion: reduce) { .plate { transform: translateY(calc(var(--at) * -150px)) scale(var(--at)); } *, ::before, ::after { animation: none !important; transition: none !important; } }
 @media (min-width: 641px) and (max-width: 1000px) { .friends { inset: var(--air) 1.5vw 0; } .friends li { flex-basis: 31.5vw; } }
