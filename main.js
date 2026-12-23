@@ -104,19 +104,22 @@
   }).join("");
 
   const room = $("#room"), arcade = $("#arcade");
+  document.querySelector("#realm").classList.add("enter");
   let last;
   const show = () => {
-    const p = portals.find(p => "#" + p.id === location.hash);
-    room.hidden = !p;
+    const inEye = realm.show(location.hash);
+    const p = portals.find(p => p.id === (inEye ? "eye" : location.hash.slice(1)));
+    room.hidden = !p || !!inEye;
     arcade.inert = !!p;
     document.documentElement.style.overflow = p ? "hidden" : "";
-    document.title = p ? `${p.name} | Muse Machine Redux` : "Muse Machine Redux";
-    if (p) {
+    document.title = p ? `${inEye || p.name} | Muse Machine Redux` : "Muse Machine Redux";
+    if (inEye) last = "eye";
+    else if (p) {
       last = p.id;
-      $("h2").textContent = p.name;
+      $("h2", room).textContent = p.name;
       $(".sign .latch").innerHTML = latches[p.latch];
       room.classList.add("enter");
-      $("h2").focus({ preventScroll: true });
+      $("h2", room).focus({ preventScroll: true });
     } else {
       document.querySelectorAll(".bay").forEach(b => b.classList.remove("unlatch", "open"));
       if (last) $(`.bay[href="#${last}"]`).focus({ preventScroll: true });
@@ -124,8 +127,8 @@
     }
   };
   addEventListener("hashchange", show);
-  addEventListener("keydown", e => { if (e.key === "Escape" && !room.hidden) location.hash = ""; });
-  $(".back").addEventListener("click", e => { e.preventDefault(); location.hash = ""; });
+  addEventListener("keydown", e => { if (e.key !== "Escape") return; if (realm.open) realm.up(); else if (!room.hidden) location.hash = ""; });
+  document.querySelectorAll(".back").forEach(a => a.addEventListener("click", e => { e.preventDefault(); location.hash = a.getAttribute("href"); }));
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   bays.addEventListener("click", async e => {
@@ -134,8 +137,8 @@
     e.preventDefault();
     if ($(".unlatch", bays)) return;
     const r = bay.getBoundingClientRect();
-    room.style.setProperty("--x", r.left + r.width / 2 + "px");
-    room.style.setProperty("--y", r.top + r.height * .6 + "px");
+    document.documentElement.style.setProperty("--x", r.left + r.width / 2 + "px");
+    document.documentElement.style.setProperty("--y", r.top + r.height * .6 + "px");
     bay.classList.add("unlatch");
     if (!calm.matches) { await wait(620); bay.classList.add("open"); await wait(620); }
     location.hash = bay.hash;

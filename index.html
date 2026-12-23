@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muse Machine Redux</title>
-<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A garden of watching flowers and marble hands grows along the bottom, where a black cat with a white chest and a tabby cat stand in the grass, and zodiac charms hang from vines and branches at the top. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and open into portal rooms. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
+<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A garden of watching flowers and marble hands grows along the bottom, where a black cat with a white chest and a tabby cat stand in the grass, and zodiac charms hang from vines and branches at the top. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and open into portal rooms. The Eye opens onto a dark marble hall with two floating portals, a winged one labeled Telegram Pic Dump, which leads to gilded year portals each holding twelve eye-shaped month portals, and a sunburst camera iris labeled Incoming New Pics. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
 <meta name="theme-color" content="#0c0713">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Chakra+Petch:wght@500;600&family=Uncial+Antiqua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Cinzel:wght@700;900&family=Chakra+Petch:wght@500;600&family=Uncial+Antiqua&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,7 +37,14 @@
     <a class="back" href="#">Back to the doors</a>
   </div>
 </section>
+<section id="realm" hidden aria-label="The Eye">
+  <div class="scene" aria-hidden="true"></div>
+  <a class="back up" href="#">Back to the doors</a>
+  <div class="view"></div>
+  <dialog class="viewer" aria-label="Picture"><img alt=""><p></p><button class="prev">Previous</button><button class="next">Next</button><button class="shut">Close</button></dialog>
+</section>
 <script src="content.js"></script>
+<script src="eye.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
