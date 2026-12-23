@@ -8,16 +8,17 @@ const friends = [
   { name: "Berlynn", photo: "img/berlynn.webp", border: "rose" },
 ];
 
-// The five portals. id is the page address (#eye); latch picks the lock drawn on the door.
+// The five portals. name is what the placard on the door says; holds is what will hang in the room.
+// id is the page address (#eye); latch picks the lock drawn on the door.
 const portals = [
-  { id: "eye", name: "The Eye", latch: "eye" },
-  { id: "hand", name: "The Hand", latch: "hand" },
-  { id: "key", name: "The Key", latch: "key" },
-  { id: "lyre", name: "The Lyre", latch: "lyre" },
-  { id: "moon", name: "The Moon", latch: "moon" },
+  { id: "eye", name: "Images", latch: "eye" },
+  { id: "hand", name: "Documents", latch: "hand", holds: "Letters, papers and other documents" },
+  { id: "key", name: "Keepsakes", latch: "key", holds: "Mementos and small treasures" },
+  { id: "lyre", name: "Music", latch: "lyre", holds: "Songs and recordings" },
+  { id: "moon", name: "Esoterica", latch: "moon", holds: "Symbols, rituals and other esoteric things" },
 ];
 
-// The Eye opens onto two portals. "Telegram Pic Dump" holds a portal for every year from firstYear to
+// The Images door, the one with the eye, opens onto two portals. "Telegram Pic Dump" holds a portal for every year from firstYear to
 // the current one (a new year appears by itself each January), and each year holds its twelve months.
 // "Incoming New Pics" is a single room.
 // The Telegram export itself is listed in photos/list.js, by month; delete an entry there to take a picture down.

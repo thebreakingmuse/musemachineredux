@@ -5,7 +5,7 @@ const realm = (() => {
   const $ = (s, el = view) => el.querySelector(s);
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const hues = [200, 338, 142, 288, 262, 92, 222, 46, 6, 26, 34, 168]; // one iris per month, to suit its frame (img/month01.webp and on)
-  const telegram = "Telegram Pic Dump", incoming = "Incoming New Pics";
+  const name = portals.find(p => p.id === "eye").name, telegram = "Telegram Pic Dump", incoming = "Incoming New Pics";
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   const pad = n => String(n).padStart(2, "0");
   const now = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; };
@@ -78,7 +78,7 @@ const realm = (() => {
 
   const pages = {
     doors() {
-      view.innerHTML = `<h2 tabindex="-1">The Eye</h2><div class="mains">${main("telegram", "herald", signal(), telegram)}${main("incoming", "lens", arrivals(), incoming)}</div>`;
+      view.innerHTML = `<h2 tabindex="-1">${name}</h2><div class="mains">${main("telegram", "herald", signal(), telegram)}${main("incoming", "lens", arrivals(), incoming)}</div>`;
       if (cover("incoming")) hang($(".incoming .depths"), cover("incoming"));
     },
     years() {
@@ -151,7 +151,7 @@ const realm = (() => {
       if (!inside) { here = ""; depth = -1; return; }
       const [, y, m] = (key || "").match(/^telegram-(\d{4})(?:-(\d\d))?$/) || [];
       const year = years().includes(+y) && +y, month = year && +m >= 1 && +m <= 12 && !ahead(year, +m) && +m;
-      let title = "The Eye", parent = "#", back = "Back to the doors", deep = 0;
+      let title = name, parent = "#", back = "Back to the doors", deep = 0;
       if (month) {
         const step = n => { const t = year * 12 + month - 1 + n, yy = Math.floor(t / 12), mm = t % 12 + 1; return years().includes(yy) && !ahead(yy, mm) && [`#eye-telegram-${yy}-${pad(mm)}`, `${months[mm - 1]} ${yy}`]; };
         title = `${months[month - 1]} ${year}`; parent = `#eye-telegram-${year}`; back = `Back to ${year}`; deep = 3;
@@ -160,10 +160,10 @@ const realm = (() => {
         title = String(year); parent = "#eye-telegram"; back = `Back to ${telegram}`; deep = 2;
         pages.months(year);
       } else if (/^telegram/.test(key)) {
-        title = telegram; parent = "#eye"; back = "Back to The Eye"; deep = 1;
+        title = telegram; parent = "#eye"; back = `Back to ${name}`; deep = 1;
         pages.years();
       } else if (key === "incoming") {
-        title = incoming; parent = "#eye"; back = "Back to The Eye"; deep = 3;
+        title = incoming; parent = "#eye"; back = `Back to ${name}`; deep = 3;
         pages.pictures("incoming", incoming);
       } else pages.doors();
       up.href = parent; up.textContent = back;
