@@ -11,9 +11,15 @@ const realm = (() => {
   const now = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; };
   const years = () => Array.from({ length: Math.max(1, now().y - eye.firstYear + 1) }, (_, i) => eye.firstYear + i);
   const ahead = (y, m) => y > now().y || (y === now().y && m > now().m);
-  const photos = key => ((key === "incoming" ? eye.incoming : eye.telegram[key]) || []).map(p => typeof p === "string" ? { src: p } : p);
-  const cover = key => photos(key)[0]?.src;
-  const yearCover = y => months.map((_, i) => cover(`${y}-${pad(i + 1)}`)).find(Boolean);
+  // Telegram pictures come from photos/list.js, one entry each: "number day hhmm width height".
+  // photos/2023-10/1000.webp is the picture and photos/2023-10/small/1000.webp the copy that hangs on the wall.
+  const sent = key => (window.telegramPhotos?.[key] || "").split(",").filter(Boolean).map(line => {
+    const [n, d, t, w, h] = line.split(" "), day = `${+d} ${months[key.slice(5) - 1]}`;
+    return { src: `photos/${key}/${n}.webp`, small: `photos/${key}/small/${n}.webp`, w: +w, h: +h, day, caption: `${day} ${key.slice(0, 4)}, ${t.slice(0, 2)}:${t.slice(2)}` };
+  });
+  const photos = key => [...(key === "incoming" ? [] : sent(key)), ...((key === "incoming" ? eye.incoming : eye.telegram[key]) || []).map(p => typeof p === "string" ? { src: p } : p)];
+  const cover = key => { const p = photos(key)[0]; return p && (p.small || p.src); };
+  const yearCover = y => eye.covers?.[y] || months.map((_, i) => cover(`${y}-${pad(i + 1)}`)).find(Boolean);
   const count = n => n === 1 ? "1 picture" : `${n} pictures`;
 
   // Inside a year: arches receding to a lit doorway, in that year's own colour
@@ -95,14 +101,21 @@ const realm = (() => {
     },
     pictures(key, name, before, after, month) {
       const all = photos(key);
-      view.innerHTML = `<h2 tabindex="-1">${name}</h2>${all.length ? `<ul class="hung"></ul>` : `<div class="empty">${month ? `<span class="oeil dressed"><span class="ball"><img src="img/lid.webp" alt=""></span>${frame(month)}</span>` : `<span class="oeil"><img src="img/lid.webp" alt=""><img class="art" src="img/oeil.webp" width="460" height="400" alt=""></span>`}<p>No pictures here yet.</p></div>`}${steps(before, after)}`;
+      view.innerHTML = `<h2 tabindex="-1">${name}</h2>${all.length ? `<div class="wall"></div>` : `<div class="empty">${month ? `<span class="oeil dressed"><span class="ball"><img src="img/lid.webp" alt=""></span>${frame(month)}</span>` : `<span class="oeil"><img src="img/lid.webp" alt=""><img class="art" src="img/oeil.webp" width="460" height="400" alt=""></span>`}<p>No pictures here yet.</p></div>`}${steps(before, after)}`;
+      let day, ul;
       all.forEach((p, i) => {
+        if (!ul || p.day !== day) { // each day's pictures hang together under its date
+          day = p.day;
+          if (day) { const h = document.createElement("h3"); h.textContent = day; $(".wall").append(h); }
+          ul = document.createElement("ul"); ul.className = day ? "hung rows" : "hung"; $(".wall").append(ul);
+        }
         const li = document.createElement("li"), b = document.createElement("button"), im = new Image();
-        im.loading = "lazy"; im.src = p.src; im.alt = p.caption || `${name}, picture ${i + 1}`;
+        if (p.w) { im.width = p.w; im.height = p.h; li.style.setProperty("--r", Math.min(2.4, Math.max(.5, p.w / p.h)).toFixed(3)); }
+        im.loading = "lazy"; im.src = p.small || p.src; im.alt = p.caption || `${name}, picture ${i + 1}`;
         b.append(im); li.append(b);
-        if (p.caption) { const c = document.createElement("p"); c.textContent = p.caption; li.append(c); }
+        if (p.caption && !p.day) { const c = document.createElement("p"); c.textContent = p.caption; li.append(c); }
         b.addEventListener("click", () => open(all, i));
-        $(".hung").append(li);
+        ul.append(li);
       });
     },
   };
