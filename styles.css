@@ -13,21 +13,21 @@ a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offs
 
 /* Sky */
 .sky {
-  --hang: clamp(76px, 8.7vw, 174px); /* room for the hanging charms */
-  position: relative; height: calc(clamp(330px, 31vw, 620px) + var(--hang)); overflow: hidden;
+  --air: clamp(16px, 3.6vw, 72px); /* headroom for the sun's rays */
+  position: relative; height: calc(clamp(330px, 31vw, 620px) + var(--air)); overflow: hidden;
   background:
     repeating-linear-gradient(#00000059 0 1px, transparent 1px 5px),
     linear-gradient(#07040b, #0c0713 55%, #160c22);
 }
-.sun { position: absolute; left: 50%; top: calc(34% + var(--hang) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; }
+.sun { position: absolute; left: 50%; top: calc(34% + var(--air) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; }
 .sun img { position: absolute; left: 29.5%; top: 29.5%; width: 41%; height: 41%; }
 .heavens { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #e6c766; }
 .heavens .wheel { animation: turn 300s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
-.muse { position: absolute; left: 50%; translate: -42.2%; bottom: calc((100% - var(--hang)) * -.14); height: calc((100% - var(--hang)) * 1.12); width: auto; max-width: none; }
+.muse { position: absolute; left: 50%; translate: -42.2%; bottom: calc((100% - var(--air)) * -.14); height: calc((100% - var(--air)) * 1.12); width: auto; max-width: none; }
 .orbits { opacity: .7; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--marble); stroke-width: 1.25; }
 .orbits .hot { stroke: var(--neon); stroke-width: 2; }
-.friends { position: absolute; inset: var(--hang) 3vw 0; display: flex; justify-content: space-between; align-items: center; }
+.friends { position: absolute; inset: var(--air) 3vw 0; display: flex; justify-content: space-between; align-items: center; }
 .friends li { flex: 0 0 clamp(220px, 27.5vw, 550px); display: grid; justify-items: center; }
 .face { position: relative; width: 100%; aspect-ratio: 1; }
 .face img { position: absolute; }
@@ -110,8 +110,7 @@ h1 img { width: 100%; height: auto; }
 .steps i { display: block; height: clamp(14px, 1.9vw, 34px); border-top: 2px solid #fffbe9; border-bottom: clamp(4px, .6vw, 10px) solid var(--ink); background: repeating-linear-gradient(#091d2940 0 1px, transparent 1px 4px) #d5d6c4; }
 .steps i:nth-child(2) { background-color: #a9beb2; } .steps i:nth-child(3) { background-color: #6f9c98; }
 
-/* Boughs and charms above, the garden below; both pictures tile sideways. */
-.canopy { position: absolute; inset: 0 0 auto; height: clamp(130px, 12.8vw, 270px); background: url(img/canopy.webp) 50% 0 / auto 100% repeat-x; pointer-events: none; }
+/* The enchanted ground; the picture tiles sideways. */
 .garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -44px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
 /* The light in the tendrils and sigils breathes. */
 .garden::after { content: ""; position: absolute; inset: 0; background: url(img/garden-glow.webp) 50% 100% / auto 100% repeat-x; opacity: .2; animation: breathe 7s ease-in-out infinite alternate; }
@@ -256,9 +255,9 @@ a.month:hover .plaque, a.month:focus-visible .plaque { background: var(--neon); 
 }
 
 @media (max-width: 640px) {
-  .sky { height: auto; padding-top: 410px; }
-  .sun { top: 208px; width: 170vw; }
-  .muse { translate: -46%; bottom: auto; top: 94px; height: 390px; }
+  .sky { height: auto; padding-top: 348px; }
+  .sun { top: 146px; width: 170vw; }
+  .muse { translate: -46%; bottom: auto; top: 32px; height: 390px; }
   .friends { position: relative; inset: auto; flex-wrap: wrap; justify-content: center; gap: 0 1vw; padding: 10px 1vw 26px; }
   .friends li { flex: 0 0 47vw; }
   .bays { --end: 5.4vw; --attic: 24vw; grid-template-columns: repeat(6, 1fr); }
@@ -269,4 +268,4 @@ a.month:hover .plaque, a.month:focus-visible .plaque { background: var(--neon); 
   .bays .plaque { font-size: 13px; padding: 1px 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .plate { transform: translateY(calc(var(--at) * -150px)) scale(var(--at)); } *, ::before, ::after { animation: none !important; transition: none !important; } }
-@media (min-width: 641px) and (max-width: 1000px) { .friends { inset: var(--hang) 1.5vw 0; } .friends li { flex-basis: 31.5vw; } }
+@media (min-width: 641px) and (max-width: 1000px) { .friends { inset: var(--air) 1.5vw 0; } .friends li { flex-basis: 31.5vw; } }
