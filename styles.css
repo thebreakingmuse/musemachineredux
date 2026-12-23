@@ -56,7 +56,7 @@ h1 img { width: 100%; height: auto; }
   --end: 3vw; /* shows the outer half of the end columns */
   --attic: 14vw; /* the dark gallery the muses stand in */
   display: grid; grid-template-columns: repeat(5, 1fr); padding: 0 var(--end); overflow: hidden;
-  background: repeating-linear-gradient(#04161f80 0 1px, transparent 1px 5px), #0c3440;
+  background: repeating-linear-gradient(#00000059 0 1px, transparent 1px 5px), #110919;
 }
 .bays li { position: relative; padding-top: var(--attic); }
 .bays li:first-child::before, .bays li:nth-child(4)::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: calc(var(--attic) - .5vw); height: .5vw; background: var(--marble); border-bottom: 1px solid var(--ink); }
