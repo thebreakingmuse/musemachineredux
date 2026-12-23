@@ -112,7 +112,7 @@ h1 img { width: 100%; height: auto; }
 
 /* Boughs and charms above, the garden below; both pictures tile sideways. */
 .canopy { position: absolute; inset: 0 0 auto; height: clamp(130px, 12.8vw, 270px); background: url(img/canopy.webp) 50% 0 / auto 100% repeat-x; pointer-events: none; }
-.garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -58px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
+.garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -44px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
 
 /* Portal rooms */
 #room { position: fixed; inset: 0; z-index: 5; overflow: auto; display: grid; place-items: center; background: var(--deep); }
