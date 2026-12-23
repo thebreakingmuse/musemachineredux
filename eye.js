@@ -4,7 +4,7 @@ const realm = (() => {
   const box = root.querySelector(".viewer");
   const $ = (s, el = view) => el.querySelector(s);
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const hues = [212, 262, 172, 138, 88, 52, 40, 26, 10, 346, 318, 236]; // one iris per month, winter to winter
+  const hues = [200, 338, 142, 288, 262, 92, 222, 46, 6, 26, 34, 168]; // one iris per month, to suit its frame (img/month01.webp and on)
   const telegram = "Telegram Pic Dump", incoming = "Incoming New Pics";
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   const pad = n => String(n).padStart(2, "0");
@@ -46,22 +46,35 @@ const realm = (() => {
 
   // A month: an eye whose iris is the way in
   const almond = "M57 221.6A189 189 0 0 1 403 221.6A189 189 0 0 1 57 221.6Z";
+  const spikes = (n, long, short) => `M${each(n * 2, i => { const a = i * Math.PI / n, k = i % 2 ? short : long; return `${i ? "L" : ""}${(k * Math.sin(a)).toFixed(1)} ${(-k * Math.cos(a)).toFixed(1)}`; })}Z`;
+  const round = "M0-44A44 44 0 0 1 0 44A44 44 0 0 1 0-44Z";
+  const pupils = { // most are round; these months have their own
+    1: spikes(6, 52, 27), // ice crystal
+    2: "M0 46C-20 26-48 8-48-16C-48-40-14-46 0-22C14-46 48-40 48-16C48 8 20 26 0 46Z", // heart
+    7: spikes(5, 54, 24), // star
+    8: spikes(12, 52, 38), // sun
+    10: "M0-66C26-30 26 30 0 66C-26 30-26-30 0-66Z", // cat's eye
+    12: spikes(4, 60, 20), // north star
+  };
   const iris = m => {
-    const h = hues[m - 1];
+    const h = hues[m - 1], pupil = pupils[m] || round;
     return `<svg class="deep" viewBox="0 0 460 400" aria-hidden="true"><defs><clipPath id="lids${m}"><path d="${almond}"/></clipPath>
       <radialGradient id="iris${m}"><stop offset=".34" stop-color="hsl(${h} 90% 78%)"/><stop offset=".62" stop-color="hsl(${h} 72% 46%)"/><stop offset="1" stop-color="hsl(${h + 16} 70% 15%)"/></radialGradient>
       <radialGradient id="white${m}" gradientUnits="userSpaceOnUse" cx="215" cy="215" r="185"><stop offset=".5" stop-color="#f1ecda"/><stop offset="1" stop-color="#3f6a74"/></radialGradient></defs>
       <g clip-path="url(#lids${m})"><rect width="460" height="400" fill="url(#white${m})"/>
       <g class="iris" transform="translate(230 221.6)"><circle r="98" fill="url(#iris${m})" stroke="#0c0713" stroke-width="6"/>
       <path d="${each(60, i => { const a = i * Math.PI / 30, r = 78 + (i * 7 % 5) * 4; return `M${(40 * Math.cos(a)).toFixed(1)} ${(40 * Math.sin(a)).toFixed(1)}L${(r * Math.cos(a + .05)).toFixed(1)} ${(r * Math.sin(a + .05)).toFixed(1)}`; })}" stroke="hsl(${h} 95% 88%)" stroke-width="1.6" opacity=".6"/>
-      <circle class="pupil" r="44"/><circle class="glow" r="44"/><circle cx="-27" cy="-31" r="11" fill="#fff" opacity=".9"/></g>
+      <path class="pupil" d="${pupil}"/><path class="glow" d="${pupil}"/><circle cx="-27" cy="-31" r="11" fill="#fff" opacity=".9"/></g>
       <path d="M57 221.6A189 189 0 0 1 403 221.6V100H57Z" transform="translate(0 16)" fill="none" stroke="#0c0713" stroke-opacity=".35" stroke-width="34"/></g></svg>`;
   };
+  const frame = m => `<img class="art" src="img/month${pad(m)}.webp" width="560" height="500" alt="">`;
   const oeil = (y, m) => {
     const shut = ahead(y, m), a = (m - 1) * Math.PI / 6, n = photos(`${y}-${pad(m)}`).length;
-    const inside = `<span class="oeil">${iris(m)}<img class="lid" src="img/lid.webp" alt=""><img class="art" src="img/oeil.webp" width="460" height="400" alt=""></span><span class="plaque">${months[m - 1]}</span>${n ? `<span class="count">${count(n)}</span>` : ""}`;
-    return `<li style="--x:${Math.sin(a).toFixed(3)};--y:${(-Math.cos(a)).toFixed(3)};--i:${m}">${shut ? `<span class="month shut">${inside}<span class="count">Not here yet</span></span>` : `<a class="month" href="#eye-telegram-${y}-${pad(m)}">${inside}</a>`}</li>`;
+    const inside = `<span class="oeil dressed"><span class="ball">${iris(m)}<img class="lid" src="img/lid.webp" alt=""></span>${frame(m)}</span><span class="plaque">${months[m - 1]}</span>${n ? `<span class="count">${count(n)}</span>` : ""}`;
+    return `<li style="--x:${Math.sin(a).toFixed(3)};--y:${rows[Math.min(m - 1, 13 - m)]};--i:${m}">${shut ? `<span class="month shut">${inside}<span class="count">Not here yet</span></span>` : `<a class="month" href="#eye-telegram-${y}-${pad(m)}">${inside}</a>`}</li>`;
   };
+
+  const rows = [-1, -.9, -.56, 0, .56, .9, 1]; // January to July down the wheel, spread so the frames keep clear of each other
 
   const steps = (before, after) => `<nav class="beside" aria-label="Nearby">${before ? `<a href="${before[0]}">${before[1]}</a>` : ""}${after ? `<a href="${after[0]}">${after[1]}</a>` : ""}</nav>`;
 
@@ -80,9 +93,9 @@ const realm = (() => {
       view.innerHTML = `<div class="wheel"><svg class="orbit" viewBox="-100 -100 200 200" preserveAspectRatio="none" aria-hidden="true"><ellipse rx="78" ry="78"/><ellipse class="hot" rx="60" ry="60"/><ellipse rx="96" ry="96"/></svg>
         <div class="hub"><h2 tabindex="-1">${y}</h2>${steps(near(y - 1), near(y + 1))}</div><ol>${each(12, i => oeil(y, i + 1))}</ol></div>`;
     },
-    pictures(key, name, before, after) {
+    pictures(key, name, before, after, month) {
       const all = photos(key);
-      view.innerHTML = `<h2 tabindex="-1">${name}</h2>${all.length ? `<ul class="hung"></ul>` : `<div class="empty"><span class="oeil"><img src="img/lid.webp" alt=""><img class="art" src="img/oeil.webp" width="460" height="400" alt=""></span><p>No pictures here yet.</p></div>`}${steps(before, after)}`;
+      view.innerHTML = `<h2 tabindex="-1">${name}</h2>${all.length ? `<ul class="hung"></ul>` : `<div class="empty">${month ? `<span class="oeil dressed"><span class="ball"><img src="img/lid.webp" alt=""></span>${frame(month)}</span>` : `<span class="oeil"><img src="img/lid.webp" alt=""><img class="art" src="img/oeil.webp" width="460" height="400" alt=""></span>`}<p>No pictures here yet.</p></div>`}${steps(before, after)}`;
       all.forEach((p, i) => {
         const li = document.createElement("li"), b = document.createElement("button"), im = new Image();
         im.loading = "lazy"; im.src = p.src; im.alt = p.caption || `${name}, picture ${i + 1}`;
@@ -138,7 +151,7 @@ const realm = (() => {
       if (month) {
         const step = n => { const t = year * 12 + month - 1 + n, yy = Math.floor(t / 12), mm = t % 12 + 1; return years().includes(yy) && !ahead(yy, mm) && [`#eye-telegram-${yy}-${pad(mm)}`, `${months[mm - 1]} ${yy}`]; };
         title = `${months[month - 1]} ${year}`; parent = `#eye-telegram-${year}`; back = `Back to ${year}`; deep = 3;
-        pages.pictures(`${year}-${pad(month)}`, title, step(-1), step(1));
+        pages.pictures(`${year}-${pad(month)}`, title, step(-1), step(1), month);
       } else if (year) {
         title = String(year); parent = "#eye-telegram"; back = `Back to ${telegram}`; deep = 2;
         pages.months(year);
