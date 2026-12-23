@@ -74,9 +74,14 @@ h1 img { width: 100%; height: auto; }
 .leaf.r { right: 0; background-position: 100% 0; transform-origin: 100% 50%; }
 .opening::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(100deg, #1a0310b0, transparent 26%), linear-gradient(#1a0310b0, transparent 24%); transition: opacity .5s; }
 .leaf .latch { position: absolute; left: 100%; top: 50%; width: 176%; translate: -50% -50%; }
-.bay .plaque { position: absolute; left: 50%; bottom: 5.5%; translate: -50%; margin: 0; white-space: nowrap; }
+/* The door's name on a gilded tabula ansata, the Roman tablet with dovetail handles */
+.bay .plaque {
+  position: absolute; left: 50%; bottom: 3.6%; translate: -50%; width: min(100%, max(84%, 124px)); aspect-ratio: 600 / 160; margin: 0; padding: 0;
+  display: grid; place-items: center; background: url(img/placard.webp) 0 0 / 100% 100%; box-shadow: none; filter: drop-shadow(3px 5px 0 #1a0310a0);
+  font: 700 clamp(12px, 1.5vw, 32px)/1 "Cinzel", var(--display); color: #ffe39a; text-shadow: 0 1px 0 #6b3510, 0 -1px 0 #000; white-space: nowrap; transition: color .3s, text-shadow .3s, filter .3s;
+}
 .bay:focus-visible { outline-offset: -5px; }
-.bay:hover .plaque, .bay:focus-visible .plaque { background: var(--neon); color: #fff; }
+.bay:hover .plaque, .bay:focus-visible .plaque { color: #fff; text-shadow: 0 0 5px #ff2e74, 0 0 14px #ff2e74, 0 0 26px #ff2e74; filter: drop-shadow(3px 5px 0 #1a0310a0) brightness(1.12); }
 
 /* Latches: stacked layers on a square */
 .latch { aspect-ratio: 1; filter: drop-shadow(5px 6px 0 #1a0310a0); }
@@ -275,7 +280,8 @@ a.month:hover .plaque, a.month:focus-visible .plaque { background: var(--neon); 
   .statue[src*="clio"], .end.phone { display: block; }
   .bays li { grid-column: span 2; }
   .bays li:nth-child(n+4) { grid-column: span 3; }
-  .bays .plaque { font-size: 13px; padding: 1px 6px; }
+  .bays .plaque { width: 98%; font-size: clamp(10px, 3.1vw, 18px); }
+  .bays li:nth-child(n+4) .plaque { width: 74%; font-size: clamp(11px, 3.4vw, 20px); }
   /* two rows of doors, two rows of sigils */
   .sigil { left: calc(5.4vw + 29.73vw * (var(--i) + .5)); top: 71%; width: 25vw; }
   .sigil:nth-of-type(n+4) { left: calc(5.4vw + 44.6vw * (var(--i) - 2.5)); top: 89%; width: 28vw; }

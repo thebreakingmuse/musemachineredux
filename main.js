@@ -117,6 +117,7 @@
     else if (p) {
       last = p.id;
       $("h2", room).textContent = p.name;
+      $("p", room).textContent = `This room is empty for now. ${p.holds} will be kept here.`;
       $(".sign .latch").innerHTML = latches[p.latch];
       room.classList.add("enter");
       $("h2", room).focus({ preventScroll: true });
