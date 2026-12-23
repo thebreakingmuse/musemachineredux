@@ -31,7 +31,7 @@
   const measure = w => {
     const g = garden.getBoundingClientRect(), s = w.sigil.getBoundingClientRect(), b = w.bay.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
     const wide = Math.max(b.width, s.width) * 1.15, top = b.top + b.height * .1, foot = s.top + s.height / 2, tall = foot - top + s.height;
-    Object.assign(w, { wide, tall, dpr, R: s.width / 2.36, flat: s.height / s.width, rise: foot - top, door: b.top + b.height * .57 - top, span: b.width });
+    Object.assign(w, { wide, tall, dpr, R: s.width / 2.36, flat: s.height / s.width, rise: foot - top, label: foot - w.bay.querySelector(".plaque").getBoundingClientRect().bottom, door: b.top + b.height * .57 - top, span: b.width });
     w.canvas.width = wide * dpr; w.canvas.height = tall * dpr;
     w.canvas.style.cssText = `left:${s.left + s.width / 2 - g.left - wide / 2}px;top:${top - g.top}px;width:${wide}px;height:${tall}px`;
   };
@@ -53,11 +53,12 @@
       x.restore();
     }
 
-    // Ghosts of the sigil lift off and thin out as they climb
-    if (w.mark.complete && w.mark.naturalWidth) for (let i = 0; i < 5; i++) {
-      const u = (t * .2 + i / 5) % 1, k = R * 1.18 * (1 - .38 * u);
-      x.save(); x.globalAlpha = p * .72 * Math.sin(Math.PI * u) ** 1.3;
-      x.translate(0, -reach * u * .92); x.scale(1, flat); x.rotate(t * .5 + i);
+    // Ghosts of the sigil lift off and thin out as they climb, and are gone just below the door's label
+    const room = Math.max(0, w.label - R * .66 * flat - 4), climb = room * grow, ghosts = Math.min(5, Math.max(2, Math.round(room / (R * flat * 2))));
+    if (w.mark.complete && w.mark.naturalWidth) for (let i = 0; i < ghosts; i++) {
+      const u = (t * .2 + i / ghosts) % 1, k = R * 1.18 * (1 - .38 * u);
+      x.save(); x.globalAlpha = p * .72 * smooth(0, .22, u) * (1 - smooth(.8, 1, u));
+      x.translate(0, -climb * u); x.scale(1, flat); x.rotate(t * .5 + i);
       x.drawImage(w.mark, -k, -k, 2 * k, 2 * k);
       x.restore();
     }
