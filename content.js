@@ -14,8 +14,15 @@ const portals = [
   { id: "eye", name: "Images", latch: "eye" },
   { id: "hand", name: "Documents", latch: "hand", holds: "Letters, papers and other documents" },
   { id: "key", name: "Keepsakes", latch: "key", holds: "Mementos and small treasures" },
-  { id: "lyre", name: "Music", latch: "lyre", holds: "Songs and recordings" },
+  { id: "lyre", name: "Music", latch: "lyre" },
   { id: "moon", name: "Esoterica", latch: "moon", holds: "Symbols, rituals and other esoteric things" },
+];
+
+// The Music door opens onto a night country of instruments with a portal for each entry here. Change name to rename one.
+// id is the page address (#lyre-generations); art is its frame in img/music/; inside picks what turns in it: "rings" or "blank".
+const music = [
+  { id: "generations", name: "Generations", art: "generations", inside: "rings" },
+  { id: "tbd", name: "TBD", art: "tbd", inside: "blank" },
 ];
 
 // The Images door, the one with the eye, opens onto two portals. "Telegram Pic Dump" holds a portal for every year from firstYear to
