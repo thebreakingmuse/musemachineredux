@@ -3,7 +3,7 @@
 const concert = (() => {
   const root = document.querySelector("#music"), view = root.querySelector(".view"), up = root.querySelector(".up"), stage = root.querySelector(".stage");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), tall = matchMedia("(max-aspect-ratio: 1/1)");
-  const name = portals.find(p => p.id === "lyre").name;
+  const door = portals.find(p => p.id === "lyre"), name = door.name;
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   const TAU = Math.PI * 2;
 
@@ -19,7 +19,7 @@ const concert = (() => {
 
   const pages = {
     doors() {
-      view.innerHTML = `<h2 tabindex="-1">${name}</h2><div class="stands">${music.map(p => `${portal(p, "a", `href="#lyre-${p.id}"`)}<span class="plaque"></span></a>`).join("")}</div>`;
+      view.innerHTML = `${door.title ? `<h2 class="lettered" tabindex="-1"><img src="${door.title}" alt="${name}"></h2>` : `<h2 tabindex="-1">${name}</h2>`}<div class="stands">${music.map(p => `${portal(p, "a", `href="#lyre-${p.id}"`)}<span class="plaque"></span></a>`).join("")}</div>`;
       music.forEach((p, i) => { view.querySelectorAll(".plaque")[i].textContent = p.name; });
     },
     room(p) {
