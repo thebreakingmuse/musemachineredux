@@ -10,11 +10,12 @@ const friends = [
 
 // The five portals. name is what the placard on the door says; holds is what will hang in the room.
 // id is the page address (#eye); latch picks the lock drawn on the door.
+// title is a picture of the name, shown inside the realm; if you change the name, delete title and the new name is set in type instead.
 const portals = [
-  { id: "eye", name: "Images", latch: "eye" },
+  { id: "eye", name: "Images", latch: "eye", title: "img/title-images.webp" },
   { id: "hand", name: "Documents", latch: "hand", holds: "Letters, papers and other documents" },
   { id: "key", name: "Keepsakes", latch: "key", holds: "Mementos and small treasures" },
-  { id: "lyre", name: "Music", latch: "lyre" },
+  { id: "lyre", name: "Music", latch: "lyre", title: "img/title-music.webp" },
   { id: "moon", name: "Esoterica", latch: "moon", holds: "Symbols, rituals and other esoteric things" },
 ];
 

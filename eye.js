@@ -5,7 +5,7 @@ const realm = (() => {
   const $ = (s, el = view) => el.querySelector(s);
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const hues = [200, 338, 142, 288, 262, 92, 222, 46, 6, 26, 34, 168]; // one iris per month, to suit its frame (img/month01.webp and on)
-  const name = portals.find(p => p.id === "eye").name, telegram = "Telegram Pic Dump", incoming = "Incoming New Pics";
+  const door = portals.find(p => p.id === "eye"), name = door.name, telegram = "Telegram Pic Dump", incoming = "Incoming New Pics";
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   const pad = n => String(n).padStart(2, "0");
   const now = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; };
@@ -78,7 +78,7 @@ const realm = (() => {
 
   const pages = {
     doors() {
-      view.innerHTML = `<h2 tabindex="-1">${name}</h2><div class="mains">${main("telegram", "herald", signal(), telegram)}${main("incoming", "lens", arrivals(), incoming)}</div>`;
+      view.innerHTML = `${door.title ? `<h2 class="lettered" tabindex="-1"><img src="${door.title}" alt="${name}"></h2>` : `<h2 tabindex="-1">${name}</h2>`}<div class="mains">${main("telegram", "herald", signal(), telegram)}${main("incoming", "lens", arrivals(), incoming)}</div>`;
       if (cover("incoming")) hang($(".incoming .depths"), cover("incoming"));
     },
     years() {
