@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muse Machine Redux</title>
-<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A carved meander runs above the title. An enchanted dark ground with thin glowing tendrils lies along the bottom, with a glowing gold sigil beneath each door that sends ethereal light up to it on hover. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and gilded Roman placards reading Images, Documents, Keepsakes, Music and Esoterica, and open into portal rooms. Images opens onto a dark marble hall with two floating portals, a winged one labeled Telegram Pic Dump, which leads to gilded year portals each holding twelve eye-shaped month portals, and a sunburst camera iris labeled Incoming New Pics. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
+<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A carved meander runs above the title. An enchanted dark ground with thin glowing tendrils lies along the bottom, with a glowing gold sigil beneath each door that sends ethereal light up to it on hover. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and gilded Roman placards reading Images, Documents, Keepsakes, Music and Esoterica, and open into portal rooms. Images opens onto a dark marble hall with two floating portals, a winged one labeled Telegram Pic Dump, which leads to gilded year portals each holding twelve eye-shaped month portals, and a sunburst camera iris labeled Incoming New Pics. Music opens onto a vast night landscape made of giant instruments, with a road of piano keys, shadowed musicians playing, and a cosmic sky crossed by a staff whose notes are planets; two portals hang there, Generations and TBD. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
 <meta name="theme-color" content="#0c0713">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,9 +42,18 @@
   <div class="view"></div>
   <dialog class="viewer" aria-label="Picture"><img alt=""><p></p><button class="prev">Previous</button><button class="next">Next</button><button class="shut">Close</button></dialog>
 </section>
+<section id="music" hidden aria-label="Music">
+  <div class="stage" aria-hidden="true"><div class="world">
+    <div class="heaven"></div><canvas></canvas><div class="country"></div>
+    <i class="player trumpet"></i><i class="player piano"></i><i class="player violin"></i><i class="player cello"></i><i class="player harp"></i>
+  </div></div>
+  <a class="back up" href="#">Back to the doors</a>
+  <div class="view"></div>
+</section>
 <script src="photos/list.js"></script>
 <script src="content.js"></script>
 <script src="eye.js"></script>
+<script src="music.js"></script>
 <script src="main.js"></script>
 <script src="sigils.js"></script>
 </body>
