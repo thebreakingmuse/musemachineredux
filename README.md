@@ -4,7 +4,7 @@ A plain static site: no build step. Open `index.html`, or connect this repositor
 
 - `content.js` holds the friends (name, photo and border) and the five portals (name, latch and what the room holds).
 - `eye.js` is the realm behind the Eye: Telegram Pic Dump (years, then months) and Incoming New Pics. The Telegram pictures are in `photos/<year>-<month>/` as WebP, with wall-size copies in `small/`, listed in `photos/list.js`; extra pictures and the views through the year gates (`img/views/`) go in `content.js` under `eye`.
-- `music.js` is the realm behind the Music door: a night country of instruments, shadowed players and a staff of planets in the sky, with a portal for each entry under `music` in `content.js`. Its pictures are in `img/music/`; the players are strips of 16 frames.
+- `music.js` is the realm behind the Music door: a night country of instruments, shadowed players and a staff of planets in the sky, with a portal for each entry under `music` in `content.js`. Its pictures are in `img/music/`.
 - Put photos in `img/` and point each friend's `photo` at the file. Square crops work best.
 - `sigils.js` lays a sigil under each door and raises the light from it. The pictures `img/sigil0.webp` to `sigil4.webp` follow the order of the doors.
 - `styles.css` is the look, `main.js` the doors, latches and orbits.
