@@ -424,6 +424,10 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
 .ks-item:hover, .ks-item:focus-visible { border-color: var(--neon); outline: none; box-shadow: 0 0 0 2px var(--neon); }
 .ks-item:hover img, .ks-item:hover video { scale: 1.05; }
 .ks-item svg { position: absolute; left: 50%; top: 50%; width: 52px; translate: -50% -50%; fill: var(--marble); stroke: var(--ink); stroke-width: 1.2; }
+/* All the GIFs on one wall: smaller tiles, packed close */
+.ks-wall.together { gap: 10px; max-width: 1480px; margin-top: 22px; }
+.ks-wall.together li { flex-basis: calc(var(--a) * 150px); max-width: calc(var(--a) * 230px); }
+.ks-item video { position: absolute; inset: 0; }
 .ks-wall.messages li { flex: 0 0 clamp(140px, 17vw, 220px); }
 .ks-wall.messages .ks-item { border-radius: 50%; border-width: 5px; }
 .ks-turn { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
@@ -455,6 +459,7 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
   .ks-portals li::before { left: -7%; right: -7%; }
   .ks-portals li:nth-child(even) { margin-top: 26px; } .ks-portals li:nth-child(3) { margin-top: -20px; } .ks-portals li:nth-child(4) { margin-top: 6px; }
   .ks-wall li { flex-basis: calc(var(--a) * 130px); }
+  .ks-wall.together li { flex-basis: calc(var(--a) * 104px); }
 }
 
 @media (max-width: 640px) {
