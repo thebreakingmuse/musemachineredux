@@ -104,11 +104,11 @@
   }).join("");
 
   const room = $("#room"), arcade = $("#arcade");
-  document.querySelectorAll("#realm, #music").forEach(r => r.classList.add("enter"));
+  document.querySelectorAll("#realm, #music, #keepsakes").forEach(r => r.classList.add("enter"));
   let last;
   const show = () => {
-    const inEye = realm.show(location.hash), inMusic = concert.show(location.hash), title = inEye || inMusic; // these two doors have realms of their own
-    const p = portals.find(p => p.id === (inEye ? "eye" : inMusic ? "lyre" : location.hash.slice(1)));
+    const inEye = realm.show(location.hash), inMusic = concert.show(location.hash), inKeep = cosmos.show(location.hash), title = inEye || inMusic || inKeep; // these three doors have realms of their own
+    const p = portals.find(p => p.id === (inEye ? "eye" : inMusic ? "lyre" : inKeep ? "key" : location.hash.slice(1)));
     room.hidden = !p || !!title;
     arcade.inert = !!p;
     document.documentElement.style.overflow = p ? "hidden" : "";
@@ -128,7 +128,7 @@
     }
   };
   addEventListener("hashchange", show);
-  addEventListener("keydown", e => { if (e.key !== "Escape") return; if (realm.open) realm.up(); else if (concert.open) concert.up(); else if (!room.hidden) location.hash = ""; });
+  addEventListener("keydown", e => { if (e.key !== "Escape") return; if (realm.open) realm.up(); else if (concert.open) concert.up(); else if (cosmos.open) cosmos.up(); else if (!room.hidden) location.hash = ""; });
   document.querySelectorAll(".back").forEach(a => a.addEventListener("click", e => { e.preventDefault(); location.hash = a.getAttribute("href"); }));
 
   const wait = ms => new Promise(r => setTimeout(r, ms));

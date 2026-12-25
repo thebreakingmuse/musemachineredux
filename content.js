@@ -14,7 +14,7 @@ const friends = [
 const portals = [
   { id: "eye", name: "Images", latch: "eye", title: "img/title-images.webp" },
   { id: "hand", name: "Documents", latch: "hand", holds: "Letters, papers and other documents" },
-  { id: "key", name: "Keepsakes", latch: "key", holds: "Mementos and small treasures" },
+  { id: "key", name: "Keepsakes", latch: "key", title: "img/title-keepsakes.webp" },
   { id: "lyre", name: "Music", latch: "lyre", title: "img/title-music.webp" },
   { id: "moon", name: "Esoterica", latch: "moon", holds: "Symbols, rituals and other esoteric things" },
 ];
@@ -24,6 +24,16 @@ const portals = [
 const music = [
   { id: "generations", name: "Generations", art: "generations", inside: "rings" },
   { id: "tbd", name: "TBD", art: "tbd", inside: "blank" },
+];
+
+// The Keepsakes door opens onto a dark cosmos with a portal for each entry here, holding a folder for every year and a moon for every month.
+// Change name to rename one. id is the page address (#key-videos) and its list in media/list.js; one and many are the words used for counting.
+// ring, swirl and emblem are its pictures in img/keepsakes/.
+const keepsakes = [
+  { id: "photos", name: "Photos", one: "photo", many: "photos", ring: "ring-photos", swirl: "swirl-photos", emblem: "camera" },
+  { id: "videos", name: "Videos", one: "video", many: "videos", ring: "ring-videos", swirl: "swirl-videos", emblem: "reel" },
+  { id: "messages", name: "Video messages", one: "message", many: "messages", ring: "ring-messages", swirl: "swirl-messages", emblem: "lips" },
+  { id: "gifs", name: "GIFs", one: "GIF", many: "GIFs", ring: "ring-gifs", swirl: "swirl-gifs", emblem: "loop" },
 ];
 
 // The Images door, the one with the eye, opens onto two portals. "Telegram Pic Dump" holds a portal for every year from firstYear to
