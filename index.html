@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muse Machine Redux</title>
-<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A carved meander runs above the title. An enchanted dark ground with thin glowing tendrils lies along the bottom, with a glowing gold sigil beneath each door that sends ethereal light up to it on hover. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and gilded Roman placards reading Images, Documents, Keepsakes, Music and Esoterica, and open into portal rooms. Images opens onto a dark marble hall with two floating portals, a winged one labeled Telegram Pic Dump, which leads to gilded year portals each holding twelve eye-shaped month portals, and a sunburst camera iris labeled Incoming New Pics. Music opens onto a vast night landscape made of giant instruments, with a road of piano keys, shadowed musicians playing, and a cosmic sky crossed by a staff whose notes are planets; two portals hang there, Generations and TBD. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
+<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A carved meander runs above the title. An enchanted dark ground with thin glowing tendrils lies along the bottom, with a glowing gold sigil beneath each door that sends ethereal light up to it on hover. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and gilded Roman placards reading Images, Documents, Keepsakes, Music and Esoterica, and open into portal rooms. Images opens onto a dark marble hall with two floating portals, a winged one labeled Telegram Pic Dump, which leads to gilded year portals each holding twelve eye-shaped month portals, and a sunburst camera iris labeled Incoming New Pics. Music opens onto a vast night landscape made of giant instruments, with a road of piano keys, shadowed musicians playing, and a cosmic sky crossed by a staff whose notes are planets; two portals hang there, Generations and TBD. Keepsakes opens onto a dark, dreamy cosmos of drifting flotsam around a sleeping marble mask, with four portals (Photos, Videos, Video messages, GIFs) that lead to gilded folders by year and twelve moons for the months. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
 <meta name="theme-color" content="#0c0713">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,10 +50,30 @@
   <a class="back up" href="#">Back to the doors</a>
   <div class="view"></div>
 </section>
+<section id="keepsakes" hidden aria-label="Keepsakes">
+  <div class="ks-sky" aria-hidden="true">
+    <img class="ks-nebula" src="img/keepsakes/nebula.webp" alt="">
+    <canvas class="ks-stars"></canvas>
+    <div class="ks-far"></div>
+    <div class="ks-mask"><img src="img/keepsakes/mask.webp" alt=""></div>
+    <div class="ks-near"></div>
+  </div>
+  <a class="back up" href="#">Back to the doors</a>
+  <div class="ks-view"></div>
+  <dialog id="ks-viewer" aria-label="Keepsake">
+    <div class="ks-stage"></div>
+    <p class="ks-when"></p>
+    <button class="ks-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button class="ks-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button class="ks-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </dialog>
+</section>
 <script src="photos/list.js"></script>
+<script src="media/list.js"></script>
 <script src="content.js"></script>
 <script src="eye.js"></script>
 <script src="music.js"></script>
+<script src="keepsakes.js"></script>
 <script src="main.js"></script>
 <script src="sigils.js"></script>
 </body>
