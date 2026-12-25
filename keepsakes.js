@@ -182,7 +182,15 @@ const cosmos = (() => {
 
   // Inside a month: the keepsakes themselves
   let shown = [], kind = null, at = 0;
-  const watcher = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !calm.matches) e.target.play().catch(() => {}); else e.target.pause(); }));
+  // A GIF tile holds a still, and gets its moving picture only while it is near the window, so a long wall stays light
+  const watcher = new IntersectionObserver(es => es.forEach(({ target, isIntersecting }) => {
+    const playing = target.querySelector("video");
+    if (isIntersecting && !playing && !calm.matches) {
+      const v = clip(shown[target.dataset.i], true);
+      target.append(v);
+      v.play().catch(() => {});
+    } else if (!isIntersecting && playing) { playing.removeAttribute("src"); playing.load(); playing.remove(); }
+  }), { root, rootMargin: "120px 0px" });
   const clip = (x, loop) => {
     const v = el("video");
     v.src = x.src; v.playsInline = true; v.preload = "metadata";
@@ -200,22 +208,29 @@ const cosmos = (() => {
     });
     return out;
   };
+  const tile = (k, x, i) => {
+    const li = el("li"), b = el("button", "ks-item");
+    li.style.setProperty("--a", k.id === "messages" ? 1 : Math.min(2.4, Math.max(.55, (x.w || 4) / (x.h || 3))).toFixed(3));
+    b.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)}`);
+    if (!isVideo(x) || x.thumb) { const p = img(x.thumb || x.src); p.loading = "lazy"; b.append(p); }
+    if (k.id === "gifs" && isVideo(x)) { b.dataset.i = i; watcher.observe(b); }
+    else if (isVideo(x) && !x.thumb) b.append(clip(x));
+    if (k.id === "videos" || k.id === "messages") b.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z"/></svg>`);
+    b.addEventListener("click", () => open(i));
+    li.append(b);
+    return li;
+  };
+  // Everything in a portal on one page, newest first
+  const togetherView = k => {
+    kind = k; shown = [...list(k.id)].sort((a, b) => a.date < b.date ? 1 : -1);
+    if (!shown.length) return [heading(k.name), el("p", "ks-note", `Your ${k.many} will hang here once they are added.`)];
+    return [heading(k.name), el("p", "ks-note", count(k, shown.length)), ul("ks-wall together " + k.id, shown.map((x, i) => tile(k, x, i)))];
+  };
   const wallView = (k, y, m) => {
     kind = k; shown = inMonth(k, y, m);
     const out = [heading(`${months[m - 1]} ${y}`)];
     if (!shown.length) out.push(el("p", "ks-note", `Nothing has drifted in yet. Your ${k.many} from ${months[m - 1]} ${y} will hang here.`));
-    else out.push(el("p", "ks-note", count(k, shown.length)), ...byDay(shown.map((x, i) => {
-      const li = el("li"), b = el("button", "ks-item");
-      li.style.setProperty("--a", k.id === "messages" ? 1 : Math.min(2.4, Math.max(.55, (x.w || 4) / (x.h || 3))).toFixed(3));
-      b.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)}`);
-      if (k.id === "gifs" && isVideo(x)) { const v = clip(x, true); b.append(v); watcher.observe(v); }
-      else if (!isVideo(x) || x.thumb) { const p = img(x.thumb || x.src); p.loading = "lazy"; b.append(p); }
-      else b.append(clip(x));
-      if (k.id === "videos" || k.id === "messages") b.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z"/></svg>`);
-      b.addEventListener("click", () => open(i));
-      li.append(b);
-      return li;
-    }), k));
+    else out.push(el("p", "ks-note", count(k, shown.length)), ...byDay(shown.map((x, i) => tile(k, x, i)), k));
     // Step to the neighbouring months that hold something
     const all = [...new Set(list(k.id).map(x => x.date.slice(0, 7)))].sort(), here = all.indexOf(`${y}-${m}`), turn = el("div", "ks-turn");
     if (here >= 0) [all[here - 1], all[here + 1]].forEach(s => {
@@ -277,9 +292,9 @@ const cosmos = (() => {
       root.hidden = !inside;
       if (!inside) { view.replaceChildren(); here = null; return; }
       const [, id, y, m] = hash.slice(1).split("-");
-      const k = keepsakes.find(k => k.id === id), year = k && /^\d{4}$/.test(y) ? y : null, month = year && /^(0[1-9]|1[0-2])$/.test(m) ? m : null;
+      const k = keepsakes.find(k => k.id === id), year = k && !k.together && /^\d{4}$/.test(y) ? y : null, month = year && /^(0[1-9]|1[0-2])$/.test(m) ? m : null;
       const path = ["#key", k && k.id, year, month].filter(Boolean);
-      view.replaceChildren(...(month ? wallView(k, year, month) : year ? monthsView(k, year) : k ? foldersView(k) : portalsView()));
+      view.replaceChildren(...(month ? wallView(k, year, month) : year ? monthsView(k, year) : k ? (k.together ? togetherView(k) : foldersView(k)) : portalsView()));
       view.classList.remove("ks-diving");
       view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
       sky.style.setProperty("--deep", path.length - 1);
