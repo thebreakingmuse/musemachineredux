@@ -316,6 +316,8 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
 /* Sky, from back to front. --px and --py follow the pointer from -1 to 1. */
 .ks-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .ks-sky > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 1.6s cubic-bezier(.22, 1, .36, 1); }
+/* A veil over the sky, so the portals stand clear of it. Raise the last number to fade the background more. */
+.ks-sky::after { content: ""; position: absolute; inset: 0; background: rgb(7 4 13 / .5); }
 .ks-nebula { inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; transform: translate(calc(var(--px, 0) * -.6%), calc(var(--py, 0) * -.6%)) scale(calc(1 + var(--deep, 0) * .10)); }
 .ks-far { transform: translate(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -10px)) scale(calc(1 + var(--deep, 0) * .12)); }
 .ks-near { transform: translate(calc(var(--px, 0) * -30px), calc(var(--py, 0) * -30px)) scale(calc(1 + var(--deep, 0) * .3)); }
@@ -350,6 +352,11 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
 .ks-portals li:nth-child(even) { margin-top: 1vh; }
 .ks-portal { display: grid; justify-items: center; text-decoration: none; }
 .ks-gate { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; animation: ks-bob var(--t) ease-in-out infinite alternate; }
+/* Each portal carries its own pool of dark with a faint glow in it */
+.ks-portals { isolation: isolate; }
+.ks-portals li { position: relative; }
+.ks-portals li::before { content: ""; position: absolute; z-index: -1; left: -14%; right: -14%; top: -7%; aspect-ratio: 1.07; pointer-events: none; background: radial-gradient(closest-side, #07040d 48%, #07040db0 70%, transparent), radial-gradient(closest-side, transparent 55%, var(--glow) 72%, transparent); }
+.ks-portals li:nth-child(4n+1) { --glow: #ffb45a40; } .ks-portals li:nth-child(4n+2) { --glow: #a446ff50; } .ks-portals li:nth-child(4n+3) { --glow: #ff2e7448; } .ks-portals li:nth-child(4n) { --glow: #58cfc448; }
 .ks-gate img { position: absolute; max-width: none; translate: -50% -50%; transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
 .deeps { position: absolute; inset: 0; }
 .ks-gate .sunwise { animation: turn 130s linear infinite; }
@@ -444,6 +451,7 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
   .ks-near .ks-bit.wide { display: none; }
   .ks-portals { flex-wrap: wrap; gap: 14px 2%; margin-top: 6px; }
   .ks-portals li { flex: 0 0 min(48%, 29vh); margin-top: 0; }
+  .ks-portals li::before { left: -7%; right: -7%; }
   .ks-portals li:nth-child(even) { margin-top: 26px; } .ks-portals li:nth-child(3) { margin-top: -20px; } .ks-portals li:nth-child(4) { margin-top: 6px; }
   .ks-wall li { flex-basis: calc(var(--a) * 130px); }
 }
