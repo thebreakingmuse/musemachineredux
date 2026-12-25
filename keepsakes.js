@@ -9,7 +9,7 @@ const cosmos = (() => {
   // Flotsam: picture, left %, top %, size in vmin, seconds per drift. "wide" ones sit out on phones.
   const far = [
     ["planet", 86, 20, 17, 47], ["column", 9, 72, 16, 52], ["shell", 70, 9, 9, 41], ["watch", 30, 14, 10, 44], ["rock-b", 52, 30, 5, 38],
-    ["glass", 95, 58, 12, 49], ["letter", 17, 30, 8, 43], ["rock-a", 40, 66, 5, 36], ["hand", 63, 78, 9, 50], ["cup", 3, 40, 9, 46],
+    ["glass", 95, 58, 12, 49], ["letter", 17, 30, 8, 43], ["rock-a", 40, 66, 5, 36], ["hand", 46, 86, 9, 50], ["cup", 3, 40, 9, 46],
   ];
   const near = [
     ["jelly", 6, 17, 23, 39], ["stair", 91, 84, 25, 45], ["watch", 82, 47, 12, 37, "wide"], ["glass", 14, 91, 17, 42], ["rock-a", 74, 93, 9, 33],
@@ -19,6 +19,30 @@ const cosmos = (() => {
   const bit = ([file, x, y, s, t, cls = ""], i) => `<div class="ks-bit ${cls}" style="left:${x}%;top:${y}%;--s:${s}vmin;--t:${t}s;--d:${-(i * 13.7 + 5) % t}s"><i><img src="img/keepsakes/${file}.webp" alt=""></i></div>`;
   $(".ks-far").innerHTML = far.map(bit).join("") + travellers.slice(0, 2).map((b, i) => bit([...b, "traveller"], i * 7 + 3)).join("");
   $(".ks-near").innerHTML = near.map(bit).join("") + bit([...travellers[2], "traveller"], 6);
+
+  // The chart behind the portals: twelve signs, a seven-pointed star and the hours, in fine gold lines
+  const signs = ["M-8-3C-9-10-2-11 0-2V9M8-3C9-10 2-11 0-2", "M0-2.5A5.5 5.5 0 1 0 .1-2.5M-7-9C-5-1 5-1 7-9", "M-7-9C-3-6 3-6 7-9M-7 9C-3 6 3 6 7 9M-3-7V7M3-7V7", "M-8-3A3 3 0 1 1-2-3A3 3 0 1 1-8-3C-7-9 4-9 8-6M8 3A3 3 0 1 1 2 3A3 3 0 1 1 8 3C7 9-4 9-8 6", "M-7 3A3 3 0 1 1-1 3A3 3 0 1 1-7 3M-2 1C-8-9 5-13 5-5C5 0 0 6 4 9C6 10 8 8 8 7", "M-9-7C-7-7-7-5-7-3V7M-7-4C-5-9-2-8-2-4V7M-2-4C0-9 3-8 3-4V6C3 9 5 10 8 10M3-2C7-7 11 0 1 8", "M-8 8H8M-8 3H-3C-9-9 9-9 3 3H8", "M-9-7C-7-7-7-5-7-3V7M-7-4C-5-9-2-8-2-4V7M-2-4C0-9 3-8 3-4V5C3 8 6 8 9 7M6 4L9 7L6 10", "M-7 8L8-8M1-8H8V-1M-5-1L2 6", "M-9-7C-6-7-6-4-6 4C-6-5-2-10 0-6V4C0 9-3 10-5 9M0 3A4 4 0 1 1 4 7C2 7 0 5 0 3", "M-9-1L-5-5L-2-1L2-5L5-1L9-5M-9 6L-5 2L-2 6L2 2L5 6L9 2", "M-6-9C-1-4-1 4-6 9M6-9C1-4 1 4 6 9M-7 0H7"];
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(""), at360 = (deg, body) => `<g transform="rotate(${deg})">${body}</g>`;
+  const star = (n, skip, r) => `M${each(n, i => { const a = i * skip * 2 * Math.PI / n; return `${i ? "L" : ""}${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; })}Z`;
+  $(".ks-chart").innerHTML = `<svg viewBox="-300 -300 600 600"><circle r="296"/><circle r="290"/><circle r="246"/>${each(72, i => at360(i * 5, `<path d="M0-246V-${i % 6 ? 251 : 290}"/>`))}${signs.map((d, i) => at360(i * 30 + 15, `<path class="sign" transform="translate(0 -268) scale(1.25)" d="${d}"/>`)).join("")}</svg>
+    <svg class="counter" viewBox="-300 -300 600 600"><circle r="236"/><path d="${star(7, 3, 236)}"/><path d="${star(7, 2, 236)}"/><circle r="104"/><circle r="98"/>${each(7, i => at360(i * 360 / 7, `<circle class="bead" cy="-236" r="6"/>`))}${each(28, i => at360(i * 360 / 28, `<path d="M0-98V-${i % 7 ? 91 : 70}"/>`))}</svg>`;
+
+  // The four instruments. Each layer is [picture, width %, centre x %, centre y %, how it moves]; "deep" is the galaxy
+  // seen through the opening, cut to shape. The glyph under each is its planet: Moon, Sun, Mercury, Saturn.
+  const lens = Array.from({ length: 48 }, (_, i) => { // the opening between Mercury's serpents
+    const t = i / 48, q = t < .5 ? t * 2 : 2 - t * 2, x = .565 * Math.sin(Math.PI * q) ** .8 * (t < .5 ? 1 : -1), y = .62 - 1.31 * q;
+    return `${(50 + x / 2.16 * 100).toFixed(1)}% ${(50 - y / 2.592 * 100).toFixed(1)}%`;
+  }).join(",");
+  const gates = {
+    luna: { cut: "polygon(50% 25.5%, 75.5% 63%, 24.5% 63%)", deep: ["photos", 74, 50, 50], back: [["luna-iris", 17, 50, 53.4, "look"]], front: [["luna", 100, 50, 50]],
+      glyph: "M4-9A9 9 0 1 0 4 9A7.5 7.5 0 0 1 4-9Z" },
+    sol: { cut: "circle(31.5% at 50% 50%)", deep: ["videos", 64, 50, 50], back: [["sol-star", 63, 50, 50, "widdershins"]], front: [["sol-flames", 100, 50, 50, "sunwise"], ["sol-core", 27, 50, 50, "pulse"]],
+      glyph: "M0-8A8 8 0 1 0 .1-8M0-1.2A1.2 1.2 0 1 0 .1-1.2" },
+    mercury: { cut: `polygon(${lens})`, deep: ["messages", 66, 50, 50], back: [], front: [["mercury", 100, 50, 50], ["lips", 37, 50, 50, "pulse"]],
+      glyph: "M0-6A5 5 0 1 0 .1-6M0 4V11M-4 8H4M-5-11A5 5 0 0 0 5-11" },
+    aion: { cut: "circle(32% at 50% 50%)", deep: ["gifs", 65, 50, 50], back: [["aion-stone", 58, 50, 50, "widdershins"]], front: [["aion-serpents", 100, 50, 50, "sunwise"], ["loop", 20, 50, 50, "pulse"]],
+      glyph: "M-3-11V6M-7-7H2M-3-1C0-5 6-4 5.5 1C5 5 2 6 3 9C3.5 11 6 11 7 9" },
+  };
 
   // Stars that breathe, and now and then one that falls
   const canvas = $(".ks-stars"), pen = canvas.getContext("2d");
@@ -93,8 +117,15 @@ const cosmos = (() => {
     const li = el("li"), a = el("a", "ks-portal"), gate = el("span", "ks-gate");
     a.href = `#key-${k.id}`;
     gate.style.setProperty("--t", 9 + i * 1.7 + "s");
-    gate.append(img(`img/keepsakes/${k.swirl}.webp`, "swirl"), img(`img/keepsakes/${k.ring}.webp`, "ring"), img(`img/keepsakes/${k.emblem}.webp`, "emblem"));
-    a.append(gate, el("span", "plaque", k.name));
+    const g = gates[k.gate] || gates.sol, deep = el("span", "deeps");
+    const layer = ([file, w, x, y, move = ""]) => { const n = img(`img/keepsakes/${file}.webp`, move); n.style.cssText = `width:${w}%;left:${x}%;top:${y}%`; return n; };
+    deep.style.clipPath = g.cut;
+    deep.append(layer([`swirl-${g.deep[0]}`, ...g.deep.slice(1), "sunwise"]));
+    gate.append(deep, ...g.back.map(layer), ...g.front.map(layer));
+    const label = el("span", "ks-name");
+    label.innerHTML = `<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="${g.glyph}"/></svg>`;
+    label.append(el("span", "", k.name));
+    a.append(gate, label);
     if (list(k.id).length) a.append(el("small", "", count(k, list(k.id).length)));
     li.append(a);
     return li;

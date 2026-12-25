@@ -28,12 +28,12 @@ const music = [
 
 // The Keepsakes door opens onto a dark cosmos with a portal for each entry here, holding a folder for every year and a moon for every month.
 // Change name to rename one. id is the page address (#key-videos) and its list in media/list.js; one and many are the words used for counting.
-// ring, swirl and emblem are its pictures in img/keepsakes/.
+// gate picks the instrument the portal is made of: "luna", "sol", "mercury" or "aion".
 const keepsakes = [
-  { id: "photos", name: "Photos", one: "photo", many: "photos", ring: "ring-photos", swirl: "swirl-photos", emblem: "camera" },
-  { id: "videos", name: "Videos", one: "video", many: "videos", ring: "ring-videos", swirl: "swirl-videos", emblem: "reel" },
-  { id: "messages", name: "Video messages", one: "message", many: "messages", ring: "ring-messages", swirl: "swirl-messages", emblem: "lips" },
-  { id: "gifs", name: "GIFs", one: "GIF", many: "GIFs", ring: "ring-gifs", swirl: "swirl-gifs", emblem: "loop" },
+  { id: "photos", name: "Photos", one: "photo", many: "photos", gate: "luna" },
+  { id: "videos", name: "Videos", one: "video", many: "videos", gate: "sol" },
+  { id: "messages", name: "Video messages", one: "message", many: "messages", gate: "mercury" },
+  { id: "gifs", name: "GIFs", one: "GIF", many: "GIFs", gate: "aion" },
 ];
 
 // The Images door, the one with the eye, opens onto two portals. "Telegram Pic Dump" holds a portal for every year from firstYear to
