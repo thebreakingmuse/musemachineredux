@@ -94,7 +94,14 @@ const cosmos = (() => {
 
   // Words and lists
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const list = id => window.keepsakeMedia?.[id] || [];
+  // A portal with album: "telegram" also shows the pictures of photos/list.js, the ones behind the Images door,
+  // so they are stored only once. Each entry there reads "number day hhmm width height".
+  const telegram = () => Object.entries(window.telegramPhotos || {}).flatMap(([month, line]) => line.split(",").filter(Boolean).map(entry => {
+    const [n, d, t, w, h] = entry.split(" ");
+    return { src: `photos/${month}/${n}.webp`, thumb: `photos/${month}/small/${n}.webp`, date: `${month}-${d}T${t.slice(0, 2)}:${t.slice(2)}:00`, w: +w, h: +h };
+  }));
+  const albums = {};
+  const list = id => albums[id] ||= [...(keepsakes.find(k => k.id === id)?.album === "telegram" ? telegram() : []), ...(window.keepsakeMedia?.[id] || [])];
   const count = (k, n) => `${n.toLocaleString()} ${n === 1 ? k.one : k.many}`;
   const inYear = (k, y) => list(k.id).filter(x => x.date.slice(0, 4) === y);
   const inMonth = (k, y, m) => inYear(k, y).filter(x => x.date.slice(5, 7) === m).sort((a, b) => a.date < b.date ? -1 : 1);
@@ -184,11 +191,20 @@ const cosmos = (() => {
     return v;
   };
   const isVideo = x => /\.(mp4|webm|mov)$/i.test(x.src) || kind.id === "videos" || kind.id === "messages";
+  const byDay = (items, k) => {
+    const out = [];
+    items.forEach((li, i) => {
+      const day = shown[i].date.slice(0, 10);
+      if (!i || day !== shown[i - 1].date.slice(0, 10)) out.push(el("h3", "ks-day", `${months[day.slice(5, 7) - 1]} ${+day.slice(8)}`), ul("ks-wall " + k.id, []));
+      out.at(-1).append(li);
+    });
+    return out;
+  };
   const wallView = (k, y, m) => {
     kind = k; shown = inMonth(k, y, m);
     const out = [heading(`${months[m - 1]} ${y}`)];
     if (!shown.length) out.push(el("p", "ks-note", `Nothing has drifted in yet. Your ${k.many} from ${months[m - 1]} ${y} will hang here.`));
-    else out.push(el("p", "ks-note", count(k, shown.length)), ul("ks-wall " + k.id, shown.map((x, i) => {
+    else out.push(el("p", "ks-note", count(k, shown.length)), ...byDay(shown.map((x, i) => {
       const li = el("li"), b = el("button", "ks-item");
       li.style.setProperty("--a", k.id === "messages" ? 1 : Math.min(2.4, Math.max(.55, (x.w || 4) / (x.h || 3))).toFixed(3));
       b.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)}`);
@@ -199,7 +215,7 @@ const cosmos = (() => {
       b.addEventListener("click", () => open(i));
       li.append(b);
       return li;
-    })));
+    }), k));
     // Step to the neighbouring months that hold something
     const all = [...new Set(list(k.id).map(x => x.date.slice(0, 7)))].sort(), here = all.indexOf(`${y}-${m}`), turn = el("div", "ks-turn");
     if (here >= 0) [all[here - 1], all[here + 1]].forEach(s => {

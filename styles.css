@@ -416,7 +416,8 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
 }
 
 /* A month of keepsakes */
-.ks-wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; max-width: 1320px; margin-top: 26px; }
+.ks-wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; max-width: 1320px; }
+.ks-day { margin: 30px 0 12px; font: 400 clamp(19px, 2.2vw, 25px)/1.2 "Metamorphous", "Cinzel", var(--display); color: #ffe39a; text-shadow: 0 0 8px #07040d; }
 .ks-wall li { flex: var(--a) 1 calc(var(--a) * 190px); max-width: calc(var(--a) * 330px); }
 .ks-item { position: relative; display: block; width: 100%; padding: 0; border: 3px solid var(--brass); background: #160c22; aspect-ratio: var(--a); overflow: hidden; cursor: pointer; }
 .ks-item img, .ks-item video { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.22, 1, .36, 1); }

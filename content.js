@@ -29,8 +29,9 @@ const music = [
 // The Keepsakes door opens onto a dark cosmos with a portal for each entry here, holding a folder for every year and a moon for every month.
 // Change name to rename one. id is the page address (#key-videos) and its list in media/list.js; one and many are the words used for counting.
 // gate picks the instrument the portal is made of: "luna", "sol", "mercury" or "aion".
+// album: "telegram" shows the pictures in photos/list.js here too, so deleting one there takes it down in both places.
 const keepsakes = [
-  { id: "photos", name: "Photos", one: "photo", many: "photos", gate: "luna" },
+  { id: "photos", name: "Photos", one: "photo", many: "photos", gate: "luna", album: "telegram" },
   { id: "videos", name: "Videos", one: "video", many: "videos", gate: "sol" },
   { id: "messages", name: "Video messages", one: "message", many: "messages", gate: "mercury" },
   { id: "gifs", name: "GIFs", one: "GIF", many: "GIFs", gate: "aion" },
