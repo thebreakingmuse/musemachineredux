@@ -208,7 +208,19 @@ const cosmos = (() => {
     });
     return out;
   };
+  // A private video: the site holds only its date, and the tile opens it in Google Drive for those it is shared with
+  const driveTile = (k, x) => {
+    const li = el("li"), a = el("a", "ks-item ks-private"), [h, mi] = x.date.slice(11, 16).split(":").map(Number);
+    li.style.setProperty("--a", 1.6);
+    a.href = `https://drive.google.com/file/d/${x.drive}/view`; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)} in Google Drive`);
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z"/></svg>`;
+    a.append(el("time", "", new Date(2000, 0, 1, h, mi).toLocaleTimeString(undefined, { timeStyle: "short" })));
+    li.append(a);
+    return li;
+  };
   const tile = (k, x, i) => {
+    if (x.drive) return driveTile(k, x);
     const li = el("li"), b = el("button", "ks-item");
     li.style.setProperty("--a", k.id === "messages" ? 1 : Math.min(2.4, Math.max(.55, (x.w || 4) / (x.h || 3))).toFixed(3));
     b.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)}`);
@@ -230,7 +242,7 @@ const cosmos = (() => {
     kind = k; shown = inMonth(k, y, m);
     const out = [heading(`${months[m - 1]} ${y}`)];
     if (!shown.length) out.push(el("p", "ks-note", `Nothing has drifted in yet. Your ${k.many} from ${months[m - 1]} ${y} will hang here.`));
-    else out.push(el("p", "ks-note", count(k, shown.length)), ...byDay(shown.map((x, i) => tile(k, x, i)), k));
+    else out.push(el("p", "ks-note", count(k, shown.length) + (shown.some(x => x.drive) ? ". Private: they open in Google Drive for those they are shared with." : "")), ...byDay(shown.map((x, i) => tile(k, x, i)), k));
     // Step to the neighbouring months that hold something
     const all = [...new Set(list(k.id).map(x => x.date.slice(0, 7)))].sort(), here = all.indexOf(`${y}-${m}`), turn = el("div", "ks-turn");
     if (here >= 0) [all[here - 1], all[here + 1]].forEach(s => {
