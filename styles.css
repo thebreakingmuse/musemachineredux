@@ -424,6 +424,11 @@ a.stand:hover .plaque, a.stand:focus-visible .plaque { background: #fff; }
 .ks-item:hover, .ks-item:focus-visible { border-color: var(--neon); outline: none; box-shadow: 0 0 0 2px var(--neon); }
 .ks-item:hover img, .ks-item:hover video { scale: 1.05; }
 .ks-item svg { position: absolute; left: 50%; top: 50%; width: 52px; translate: -50% -50%; fill: var(--marble); stroke: var(--ink); stroke-width: 1.2; }
+/* Private videos: a dark plate with only the time on it */
+.ks-wall li:has(> .ks-private) { flex: 0 0 clamp(140px, 17vw, 210px); }
+.ks-private { background: radial-gradient(circle at 50% 42%, #6b1330, #2a0c2e 46%, #0e0717 78%); }
+.ks-private svg { top: 42%; width: 44px; }
+.ks-private time { position: absolute; inset: auto 0 9px; text-align: center; font: 400 16px/1 "Metamorphous", "Cinzel", var(--display); color: #ffe39a; }
 /* All the GIFs on one wall: smaller tiles, packed close */
 .ks-wall.together { gap: 10px; max-width: 1480px; margin-top: 22px; }
 .ks-wall.together li { flex-basis: calc(var(--a) * 150px); max-width: calc(var(--a) * 230px); }
