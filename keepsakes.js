@@ -100,6 +100,37 @@ const cosmos = (() => {
     const [n, d, t, w, h] = entry.split(" ");
     return { src: `photos/${month}/${n}.webp`, thumb: `photos/${month}/small/${n}.webp`, date: `${month}-${d}T${t.slice(0, 2)}:${t.slice(2)}:00`, w: +w, h: +h };
   }));
+  // A portal with a lock in content.js: its list and stills lie in that folder encrypted, and only the password opens them.
+  // The videos themselves are in Google Drive, so their addresses must never be listed in the open.
+  // vault.json holds the real key, wrapped in one made from the password. Every other file is 12 bytes of nonce, then AES-GCM.
+  const keys = {}, stills = new Map();
+  const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const fetched = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; };
+  const unseal = async (key, url) => { const b = await (await fetched(url)).arrayBuffer(); return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, key, b.slice(12)); };
+  const enter = async (k, raw) => { // throws if the key is wrong
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    (window.keepsakeMedia ||= {})[k.id] = JSON.parse(new TextDecoder().decode(await unseal(key, `${k.lock}/list.bin`)));
+    delete albums[k.id];
+    keys[k.id] = key;
+  };
+  const unlock = async (k, password) => { // false if the password is wrong
+    const v = await (await fetched(`${k.lock}/vault.json`)).json();
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password.normalize("NFKC").trim()), "PBKDF2", false, ["deriveKey"]);
+    const wrap = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(v.salt), iterations: v.rounds }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(v.iv) }, wrap, bytes(v.key)).catch(() => null);
+    if (!raw) return false;
+    await enter(k, raw);
+    try { sessionStorage.setItem(`key-${k.id}`, btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch {} // until the tab closes
+    return true;
+  };
+  const still = (k, x) => { // the small picture of an item, decrypted first if the portal is locked
+    const i = img("");
+    i.removeAttribute("src");
+    const url = `${k.lock}/${x.still}.bin`;
+    if (!stills.has(url)) stills.set(url, unseal(keys[k.id], url).then(b => URL.createObjectURL(new Blob([b], { type: "image/webp" }))));
+    stills.get(url).then(u => { i.src = u; }, () => { stills.delete(url); i.remove(); });
+    return i;
+  };
   const albums = {};
   const list = id => albums[id] ||= [...(keepsakes.find(k => k.id === id)?.album === "telegram" ? telegram() : []), ...(window.keepsakeMedia?.[id] || [])];
   const count = (k, n) => `${n.toLocaleString()} ${n === 1 ? k.one : k.many}`;
@@ -138,6 +169,25 @@ const cosmos = (() => {
     return li;
   }))];
 
+  // Before a locked portal: the password
+  const lockView = k => {
+    const form = el("form", "ks-lock"), field = el("input"), go = el("button", "", "Unlock"), note = el("p", "ks-wrong"), label = el("label", "", "Password");
+    field.type = "password"; field.name = field.id = "ks-password"; field.autocomplete = "current-password"; field.required = true;
+    field.setAttribute("aria-describedby", note.id = "ks-wrong");
+    label.htmlFor = field.id;
+    note.setAttribute("role", "alert");
+    form.append(label, field, go, note);
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (go.disabled) return;
+      go.disabled = true; go.textContent = "Unlocking"; note.textContent = "";
+      let wrong = "The videos could not be reached. Check your connection and try again.";
+      try { if (await unlock(k, field.value)) { if (form.isConnected) reopen(); return; } wrong = "That password doesn't match. Try again."; } catch (err) { console.error(err); }
+      go.disabled = false; go.textContent = "Unlock"; note.textContent = wrong; field.select();
+    });
+    return [heading(k.name), form];
+  };
+
   // Inside a portal: one folder for each year
   const foldersView = k => {
     const real = list(k.id).length > 0;
@@ -151,7 +201,8 @@ const cosmos = (() => {
       [["10%", "-5deg"], ["34%", "2deg"], ["57%", "6deg"]].forEach(([l, r], j) => {
         const p = el("span", "ks-paper"), peek = all[Math.floor(all.length * j / 3)];
         p.style.cssText = `--l:${l};--r:${r}`;
-        if (peek && (peek.thumb || k.id === "photos")) p.append(img(peek.thumb || peek.src));
+        if (peek?.still) p.append(still(k, peek));
+        else if (peek && (peek.thumb || k.id === "photos")) p.append(img(peek.thumb || peek.src));
         a.append(p);
       });
       front.append(img("img/keepsakes/folder.webp"), el("b", "", y));
@@ -208,25 +259,14 @@ const cosmos = (() => {
     });
     return out;
   };
-  // A private video: the site holds only its date, and the tile opens it in Google Drive for those it is shared with
-  const driveTile = (k, x) => {
-    const li = el("li"), a = el("a", "ks-item ks-private"), [h, mi] = x.date.slice(11, 16).split(":").map(Number);
-    li.style.setProperty("--a", 1.6);
-    a.href = `https://drive.google.com/file/d/${x.drive}/view`; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)} in Google Drive`);
-    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z"/></svg>`;
-    a.append(el("time", "", new Date(2000, 0, 1, h, mi).toLocaleTimeString(undefined, { timeStyle: "short" })));
-    li.append(a);
-    return li;
-  };
   const tile = (k, x, i) => {
-    if (x.drive) return driveTile(k, x);
     const li = el("li"), b = el("button", "ks-item");
     li.style.setProperty("--a", k.id === "messages" ? 1 : Math.min(2.4, Math.max(.55, (x.w || 4) / (x.h || 3))).toFixed(3));
     b.setAttribute("aria-label", `Open the ${k.one} from ${when(x.date)}`);
-    if (!isVideo(x) || x.thumb) { const p = img(x.thumb || x.src); p.loading = "lazy"; b.append(p); }
+    if (x.still) b.append(still(k, x));
+    else if (!isVideo(x) || x.thumb) { const p = img(x.thumb || x.src); p.loading = "lazy"; b.append(p); }
     if (k.id === "gifs" && isVideo(x)) { b.dataset.i = i; watcher.observe(b); }
-    else if (isVideo(x) && !x.thumb) b.append(clip(x));
+    else if (isVideo(x) && !x.thumb && !x.drive) b.append(clip(x));
     if (k.id === "videos" || k.id === "messages") b.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z"/></svg>`);
     b.addEventListener("click", () => open(i));
     li.append(b);
@@ -242,7 +282,7 @@ const cosmos = (() => {
     kind = k; shown = inMonth(k, y, m);
     const out = [heading(`${months[m - 1]} ${y}`)];
     if (!shown.length) out.push(el("p", "ks-note", `Nothing has drifted in yet. Your ${k.many} from ${months[m - 1]} ${y} will hang here.`));
-    else out.push(el("p", "ks-note", count(k, shown.length) + (shown.some(x => x.drive) ? ". Private: they open in Google Drive for those they are shared with." : "")), ...byDay(shown.map((x, i) => tile(k, x, i)), k));
+    else out.push(el("p", "ks-note", count(k, shown.length)), ...byDay(shown.map((x, i) => tile(k, x, i)), k));
     // Step to the neighbouring months that hold something
     const all = [...new Set(list(k.id).map(x => x.date.slice(0, 7)))].sort(), here = all.indexOf(`${y}-${m}`), turn = el("div", "ks-turn");
     if (here >= 0) [all[here - 1], all[here + 1]].forEach(s => {
@@ -259,7 +299,12 @@ const cosmos = (() => {
     at = i;
     const x = shown[i];
     let node;
-    if (isVideo(x)) {
+    if (x.drive) { // plays in Google Drive's own player
+      node = el("iframe");
+      node.src = `https://drive.google.com/file/d/${x.drive}/preview`; node.allow = "autoplay; fullscreen"; node.allowFullscreen = true;
+      node.referrerPolicy = "no-referrer"; node.title = `The ${kind.one} from ${when(x.date)}`;
+      node.style.setProperty("--r", ((x.w || 16) / (x.h || 9)).toFixed(3));
+    } else if (isVideo(x)) {
       node = clip(x, kind.id === "gifs");
       node.controls = kind.id !== "gifs" || calm.matches;
       if (kind.id === "messages") node.className = "round";
@@ -295,6 +340,14 @@ const cosmos = (() => {
   seed();
 
   let here = null;
+  const reopen = () => { cosmos.show(location.hash); };
+  // A tab that has already given the password is not asked again
+  const ready = Promise.all(keepsakes.filter(k => k.lock).map(async k => {
+    let raw = null;
+    try { raw = sessionStorage.getItem(`key-${k.id}`); } catch {}
+    if (raw) await enter(k, bytes(raw)).catch(() => {});
+  }));
+  ready.then(() => { if (Object.keys(keys).length && !root.hidden) reopen(); });
   return {
     // Shows the page for an address, or hides the realm. Returns its title, or nothing when the address is elsewhere.
     show(hash) {
@@ -306,7 +359,7 @@ const cosmos = (() => {
       const [, id, y, m] = hash.slice(1).split("-");
       const k = keepsakes.find(k => k.id === id), year = k && !k.together && /^\d{4}$/.test(y) ? y : null, month = year && /^(0[1-9]|1[0-2])$/.test(m) ? m : null;
       const path = ["#key", k && k.id, year, month].filter(Boolean);
-      view.replaceChildren(...(month ? wallView(k, year, month) : year ? monthsView(k, year) : k ? (k.together ? togetherView(k) : foldersView(k)) : portalsView()));
+      view.replaceChildren(...(k?.lock && !keys[k.id] ? lockView(k) : month ? wallView(k, year, month) : year ? monthsView(k, year) : k ? (k.together ? togetherView(k) : foldersView(k)) : portalsView()));
       view.classList.remove("ks-diving");
       view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
       sky.style.setProperty("--deep", path.length - 1);
@@ -315,7 +368,7 @@ const cosmos = (() => {
       root.scrollTop = 0;
       // Climbing back lands on the portal, folder or moon just left
       const from = here && here.startsWith(path.join("-") + "-") && [...view.querySelectorAll("a")].find(a => a.hash === here || here.startsWith(a.hash + "-"));
-      (from || $("h2")).focus({ preventScroll: !from });
+      (from || $(".ks-lock input") || $("h2")).focus({ preventScroll: !from });
       here = path.join("-");
       wake();
       return month ? `${months[month - 1]} ${year}` : year || (k ? k.name : door.name);

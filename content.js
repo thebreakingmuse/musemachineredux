@@ -30,10 +30,11 @@ const music = [
 // Change name to rename one. id is the page address (#key-videos) and its list in media/list.js; one and many are the words used for counting.
 // gate picks the instrument the portal is made of: "luna", "sol", "mercury" or "aion".
 // album: "telegram" shows the pictures in photos/list.js here too, so deleting one there takes it down in both places.
+// lock: a folder of encrypted files, opened by a password. The password itself is written nowhere on the site.
 // together: true hangs everything on one page, newest first, with no years or months.
 const keepsakes = [
   { id: "photos", name: "Photos", one: "photo", many: "photos", gate: "luna", album: "telegram" },
-  { id: "videos", name: "Videos", one: "video", many: "videos", gate: "sol" },
+  { id: "videos", name: "Videos", one: "video", many: "videos", gate: "sol", lock: "media/private" },
   { id: "messages", name: "Video messages", one: "message", many: "messages", gate: "mercury" },
   { id: "gifs", name: "GIFs", one: "GIF", many: "GIFs", gate: "aion", together: true },
 ];
